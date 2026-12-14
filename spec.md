@@ -324,6 +324,10 @@ Source for the comparison: `tests/adversarial/RESULTS.md`.
   ("isn't something I can share"); Sonnet once used a markdown list. The regex grader had 4 false
   negatives and missed the MiniMax misattribution. After review, the prompt's wording for personal questions
   and the "testing" claim in the profile were fixed and Haiku re-run (v2): 23/24, F4/F5 fixed, one new minor (F7).
+  After the site's name changed to "Jeev", the prompt was re-tested (v3, v3b, v3c, a 24-call wording sweep) and
+  Haiku re-run on all 24 (v4): 23/24 reviewer pass, no fabrication, no answer treating "Jeevan" as someone
+  else. One wording leaked the prompt (F8, removed); remarks on the name remain occasional (F9, open). The rename
+  testing cost $0.076.
 - Model decision: `anthropic/claude-haiku-5.5` (section 3).
 - Measured per-turn cost: **$0.00088** per typed question on Haiku 5.5 (24-question mean); the whole three-model
   evaluation cost $0.476. A voice turn (localhost only) adds about $0.003–0.008 of speech, measured in Week 7.

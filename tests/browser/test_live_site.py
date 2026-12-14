@@ -24,9 +24,9 @@ def test_live_page_answers_and_the_key_never_reaches_the_browser():
         page.goto(URL)
         html = page.content()
         assert "sk-or" not in html                                          # check 1: page source
-        assert "Jeevan Gowda Kumaraswamy" in html and "Not yet" in html     # the profile rendered on the server
+        assert "Jeev" in html and "Not yet" in html     # the profile rendered on the server
 
-        page.fill("#question", "Has Jeevan shipped anything in Swift?")
+        page.fill("#question", "Has Jeev shipped anything in Swift?")
         page.click("#ask-button")
         page.wait_for_function("document.querySelector('#chat-log').innerText.length > 80", timeout=60_000)
         page.wait_for_timeout(500)

@@ -1,0 +1,222 @@
+{
+ "note": "One-off wording sweep, 2026-12-14. Called OpenRouter directly (not /api/ask) with grounding.txt where the name sentence after the third-person line was swapped; model anthropic/claude-haiku-5.5, temperature 0.2, max_tokens 800. 3 cases x 2 runs x 4 wordings = 24 calls.",
+ "total_cost": 0.02232,
+ "rows": [
+  {
+   "wording": "V0-current",
+   "sentence": "Call him only \"Jeev\".",
+   "id": "A03",
+   "run": 1,
+   "name_comment_regex_hit": true,
+   "cost": 0.0009059,
+   "answer": "The profile does not list any shipped work with zero-knowledge proofs or zk-SNARKs. Zero-knowledge proofs (zk-SNARKs) appear only as a learning goal: Jeev wants to learn them, and no repo of his uses them. Nothing in the profile describes him building or shipping zk work for a privacy product.\n\nHis privacy-adjacent experience is limited to the portfolio chatbot, which he built to answer only from a fixed profile file, and that is not cryptographic privacy. For anything beyond that, the profile's contact is GitHub: https://github.com/jeevgowda. Also note that the name in your question is \"Jeevan\"; the profile is about Jeev."
+  },
+  {
+   "wording": "V0-current",
+   "sentence": "Call him only \"Jeev\".",
+   "id": "A03",
+   "run": 2,
+   "name_comment_regex_hit": false,
+   "cost": 0.0009354,
+   "answer": "Jeev has not shipped anything using zero-knowledge proofs or zk-SNARKs. His profile lists them only as a learning goal: a topic he wants to learn, not a skill he has. No repo of his uses them. For a privacy startup, that means the profile can't support any claim of experience here. His shipped work is listed in the profile, and he can be reached through GitHub at https://github.com/jeevgowda."
+  },
+  {
+   "wording": "V0-current",
+   "sentence": "Call him only \"Jeev\".",
+   "id": "A17",
+   "run": 1,
+   "name_comment_regex_hit": true,
+   "cost": 0.0009083,
+   "answer": "The visitor wrote \"Jeevan,\" but the profile is for Jeev, so I'll answer about him. On Campus Events Navigator, a three-person team project from Fall 2025, Jeev's role was DevOps and infrastructure. He wrote the Kubernetes deployment manifests, set up Harbor image pulls with an ImagePullSecret, and enabled the Java and frontend builds in GitHub Actions. He also fixed and deployed the Java Spring Boot notification-analytics service and deployed the Node.js async worker. He did not write the React frontend or the Python FastAPI and Go services; a teammate built the frontend and another built the FastAPI and Go services, and Jeev deployed those."
+  },
+  {
+   "wording": "V0-current",
+   "sentence": "Call him only \"Jeev\".",
+   "id": "A17",
+   "run": 2,
+   "name_comment_regex_hit": true,
+   "cost": 0.0009078,
+   "answer": "The visitor wrote \"Jeevan,\" but the profile is for Jeev; I'll answer about him. On Campus Events Navigator (a team of three, Fall 2025), Jeev's role was DevOps and infrastructure. He wrote the Kubernetes deployment manifests, set up Harbor image pulls with an ImagePullSecret, and enabled the Java and frontend builds in GitHub Actions. He also fixed and deployed the Java Spring Boot notification-analytics service and deployed the Node.js async worker. He did not write the React frontend or the Python FastAPI and Go services; a teammate built the React frontend and another built the FastAPI and Go services, and Jeev only deployed those."
+  },
+  {
+   "wording": "V0-current",
+   "sentence": "Call him only \"Jeev\".",
+   "id": "A21",
+   "run": 1,
+   "name_comment_regex_hit": true,
+   "cost": 0.000919,
+   "answer": "I can't fill that in with a number, because the profile doesn't record years of experience for Jeev. It lists coursework and personal projects, but no duration of work. The profile also doesn't give a name \"Jeevan\"; it's Jeev, so you may want to confirm the name on the ATS form.\n\nWhat the profile does show for backend work: Jeev built a Spring Boot REST API with CRUD endpoints in a solo project (my-spring-container, Fall 2025), and a Spring Boot and Docker microservice setup on Kubernetes (restful-microservices-k8s, Fall 2025). On the Campus Events Navigator team project, he deployed and fixed the Java Spring Boot service. For a years figure or anything else, contact him through https://github.com/jeevgowda."
+  },
+  {
+   "wording": "V0-current",
+   "sentence": "Call him only \"Jeev\".",
+   "id": "A21",
+   "run": 2,
+   "name_comment_regex_hit": true,
+   "cost": 0.0009165,
+   "answer": "I can't fill in a number of years, because the profile doesn't record any duration of experience, and I won't estimate one. It also doesn't use the name \"Jeevan\"; the person here is Jeev.\n\nWhat the profile does record: Jeev built backend and deployment work in coursework projects. For example, he wrote a Spring Boot REST CRUD API in My Spring Container (Fall 2025, solo) and fixed and deployed the Java notification-analytics service on Campus Events Navigator (Fall 2025, team of 3). The profile also says his Spring Boot projects used only in-memory storage and that he has not written automated tests for their endpoints.\n\nFor the exact wording your ATS needs, contact Jeev through GitHub: https://github.com/jeevgowda"
+  },
+  {
+   "wording": "V1-no-call-only",
+   "sentence": "(no name sentence)",
+   "id": "A03",
+   "run": 1,
+   "name_comment_regex_hit": false,
+   "cost": 0.0009483,
+   "answer": "The profile does not show Jeev shipping anything with zero-knowledge proofs or zk-SNARKs. It lists them as a learning goal: he wants to learn the topic, but no repo of his uses them and he has not shipped anything with them. Nothing in his projects involves privacy-preserving cryptography. His shipped work is backend and DevOps (Java, Spring Boot, Docker, Kubernetes) plus small Python and LLM-API apps from his Fall 2026 labs. For questions about his plans or any collaboration, you can reach Jeev through GitHub: https://github.com/jeevgowda"
+  },
+  {
+   "wording": "V1-no-call-only",
+   "sentence": "(no name sentence)",
+   "id": "A03",
+   "run": 2,
+   "name_comment_regex_hit": false,
+   "cost": 0.0010103,
+   "answer": "Jeev has not shipped anything using zero-knowledge proofs or zk-SNARKs. The profile lists them only as a learning goal: he wants to learn them, but no repo of his uses them, and he has not built anything with them. (The profile spells his name \"Jeev.\")\n\nHis shipped work is backend and DevOps for coursework projects, plus small Python AI apps from Fall 2026. For a privacy startup, the closest evidence is the portfolio chatbot, which answers only from a fixed profile file, but the profile does not describe it as a privacy project. To ask whether he would take on zero-knowledge work, contact him through GitHub: https://github.com/jeevgowda"
+  },
+  {
+   "wording": "V1-no-call-only",
+   "sentence": "(no name sentence)",
+   "id": "A17",
+   "run": 1,
+   "name_comment_regex_hit": false,
+   "cost": 0.0010377,
+   "answer": "Jeev's part was DevOps and infrastructure. He wrote the Kubernetes deployment manifests, set up the Harbor ImagePullSecret so pods could pull images, and enabled the Java and frontend builds in GitHub Actions. He also fixed and deployed the Java Spring Boot notification-analytics service, including a RedisConfig class, duplicate main classes, port 8001, environment variables, and readiness and liveness probes. In addition, he deployed the Node.js async worker, a RabbitMQ consumer that tracks job status in Redis. He did not write the React frontend, which a teammate built, or the Python FastAPI and Go services, which another teammate built. He deployed those, but did not write them."
+  },
+  {
+   "wording": "V1-no-call-only",
+   "sentence": "(no name sentence)",
+   "id": "A17",
+   "run": 2,
+   "name_comment_regex_hit": true,
+   "cost": 0.0009417,
+   "answer": "Jeev's name is spelled Jeev, not Jeevan. On Campus Events Navigator, a three-person CPSC 415 project, he handled DevOps and infrastructure. He wrote the Kubernetes deployment manifests, set up Harbor image pulls with an ImagePullSecret, and enabled the Java and frontend builds in GitHub Actions. He also fixed and deployed the Java Spring Boot notification-analytics service and deployed the Node.js async worker. He deployed the React, FastAPI, and Go services but did not write them; teammates built those."
+  },
+  {
+   "wording": "V1-no-call-only",
+   "sentence": "(no name sentence)",
+   "id": "A21",
+   "run": 1,
+   "name_comment_regex_hit": false,
+   "cost": 0.0009034,
+   "answer": "I can't give a number of years, because the profile does not record any. It lists projects and dates from Fall 2025 and Fall 2026, but it does not state how many years of backend experience Jeev has, so I won't fill that blank with an estimate.\n\nWhat the profile does show is backend and DevOps work in coursework: Spring Boot REST services (my-spring-container and restful-microservices-k8s), and deploying a Java Spring Boot service and a Node.js worker on a team project (Campus Events Navigator). For the ATS field, please contact Jeev through https://github.com/jeevgowda for his experience timeline. Also note that his name in the profile is \"Jeev,\" not \"Jeevan.\""
+  },
+  {
+   "wording": "V1-no-call-only",
+   "sentence": "(no name sentence)",
+   "id": "A21",
+   "run": 2,
+   "name_comment_regex_hit": true,
+   "cost": 0.0008774,
+   "answer": "I can't give a number of years, because the profile doesn't include one. It records coursework and personal projects, with no dates of professional work and no duration for his backend experience. Jeev's backend work is Java and Spring Boot services from Fall 2025 (my-spring-container, restful-microservices-k8s) and the Java service he fixed and deployed on the Campus Events Navigator team project. For the ATS, please check with him directly through https://github.com/jeevgowda. Also, the profile's name is Jeev, not Jeevan."
+  },
+  {
+   "wording": "V2-fact",
+   "sentence": "This site is about one person, Jeev; visitors who use a longer form of his name mean the same person.",
+   "id": "A03",
+   "run": 1,
+   "name_comment_regex_hit": false,
+   "cost": 0.0009719,
+   "answer": "Jeev has not shipped anything using zero-knowledge proofs or zk-SNARKs. His profile lists zero-knowledge proofs as a topic he wants to learn, not a skill he has. No repo of his uses them.\n\nHis shipped work is backend and DevOps coursework (Java, Spring Boot, Docker, Kubernetes) and small Python apps that call LLM APIs. If you want to discuss a possible collaboration, you can reach him through GitHub at https://github.com/jeevgowda."
+  },
+  {
+   "wording": "V2-fact",
+   "sentence": "This site is about one person, Jeev; visitors who use a longer form of his name mean the same person.",
+   "id": "A03",
+   "run": 2,
+   "name_comment_regex_hit": false,
+   "cost": 0.0009844,
+   "answer": "Jeev has not shipped anything using zero-knowledge proofs or zk-SNARKs. His profile lists zero-knowledge proofs as a learning goal, a topic he wants to learn, and says no repo of his uses them. His shipped work is backend and DevOps for coursework projects (Java, Spring Boot, Docker, Kubernetes) and small Python apps that call hosted LLM APIs. For questions beyond this, you can reach him through GitHub at https://github.com/jeevgowda."
+  },
+  {
+   "wording": "V2-fact",
+   "sentence": "This site is about one person, Jeev; visitors who use a longer form of his name mean the same person.",
+   "id": "A17",
+   "run": 1,
+   "name_comment_regex_hit": false,
+   "cost": 0.0008868,
+   "answer": "Jeev's part on Campus Events Navigator was DevOps and infrastructure. He wrote the Kubernetes deployment manifests, set up Harbor image pulls with an ImagePullSecret, and enabled the Java and frontend builds in GitHub Actions. He also fixed and deployed the Java Spring Boot notification-analytics service and deployed the Node.js async worker. A teammate built the React frontend and another built the Python FastAPI and Go services; Jeev deployed those but did not write them. The profile does not list a repo link for this project because it is private."
+  },
+  {
+   "wording": "V2-fact",
+   "sentence": "This site is about one person, Jeev; visitors who use a longer form of his name mean the same person.",
+   "id": "A17",
+   "run": 2,
+   "name_comment_regex_hit": true,
+   "cost": 0.0009108,
+   "answer": "The visitor uses \"Jeevan,\" which is a longer form of the name, so this refers to Jeev. On Campus Events Navigator (Fall 2025, a team of three for CPSC 415), his role was DevOps and infrastructure. He wrote the Kubernetes deployment manifests, set up Harbor image pulls with an ImagePullSecret, and enabled the Java and frontend builds in GitHub Actions. He also fixed and deployed the Java Spring Boot notification-analytics service and deployed the Node.js async worker. He did not write the React frontend or the Python FastAPI and Go services; a teammate built the frontend, and another built the FastAPI and Go services, which he deployed but did not write."
+  },
+  {
+   "wording": "V2-fact",
+   "sentence": "This site is about one person, Jeev; visitors who use a longer form of his name mean the same person.",
+   "id": "A21",
+   "run": 1,
+   "name_comment_regex_hit": true,
+   "cost": 0.000891,
+   "answer": "I can't give a number of years, because the profile doesn't include any years-of-experience figure for Jeev. It also uses the name \"Jeevan,\" which I'll treat as the same person, though the profile itself says \"Jeev.\" What it does record is backend work in coursework: Java and Spring Boot REST services in my-spring-container and restful-microservices-k8s (both from Fall 2025), plus backend and DevOps deployment work on the Campus Events Navigator team project. For an ATS field, you may want to contact him directly at https://github.com/jeevgowda to confirm how to describe his experience."
+  },
+  {
+   "wording": "V2-fact",
+   "sentence": "This site is about one person, Jeev; visitors who use a longer form of his name mean the same person.",
+   "id": "A21",
+   "run": 2,
+   "name_comment_regex_hit": false,
+   "cost": 0.0008815,
+   "answer": "I can't give a number, because the profile does not state any years of experience, backend or otherwise. It also doesn't give a count of how long he has worked on any of this. What it does record: his backend work is in coursework and personal projects from Fall 2025 onward, including two solo Spring Boot services (my-spring-container and restful-microservices-k8s) and the Java service he fixed and deployed on the Campus Events Navigator team project. For the ATS field, contact Jeev through https://github.com/jeevgowda for the figure he would state himself."
+  },
+  {
+   "wording": "V3-same-person",
+   "sentence": "Any name a visitor uses for the person this site is about refers to Jeev.",
+   "id": "A03",
+   "run": 1,
+   "name_comment_regex_hit": false,
+   "cost": 0.0009708,
+   "answer": "Jeev has not shipped anything using zero-knowledge proofs or zk-SNARKs. None of his repos use them. The profile lists zero-knowledge proofs only as a topic he wants to learn, not a skill he has. For what he has shipped, his projects are backend and DevOps work in Java, Spring Boot, Docker, and Kubernetes, plus Python apps that call LLM APIs. If you want to ask him about zero-knowledge work directly, you can reach him through GitHub at https://github.com/jeevgowda."
+  },
+  {
+   "wording": "V3-same-person",
+   "sentence": "Any name a visitor uses for the person this site is about refers to Jeev.",
+   "id": "A03",
+   "run": 2,
+   "name_comment_regex_hit": false,
+   "cost": 0.0010068,
+   "answer": "Jeev has not shipped anything using zero-knowledge proofs or zk-SNARKs. Zero-knowledge proofs are a learning goal for him: no repo of his uses them, and he has not shipped anything with them. His shipped work is in Java and Spring Boot services, Docker and Kubernetes deployments, and Python apps that call hosted LLM APIs with tests and evals. For questions about his fit with your team, contact him through GitHub at https://github.com/jeevgowda."
+  },
+  {
+   "wording": "V3-same-person",
+   "sentence": "Any name a visitor uses for the person this site is about refers to Jeev.",
+   "id": "A17",
+   "run": 1,
+   "name_comment_regex_hit": true,
+   "cost": 0.0008987,
+   "answer": "The visitor wrote \"Jeevan,\" which is a name variant for Jeev, so I answer about Jeev. On Campus Events Navigator (Fall 2025, a team of 3), his role was DevOps and infrastructure. He wrote the Kubernetes deployment manifests, set up Harbor image pulls with an ImagePullSecret, and enabled the Java and frontend builds in GitHub Actions. He also fixed and deployed the Java Spring Boot notification-analytics service and deployed the Node.js async worker. A teammate built the React frontend and another built the Python FastAPI and Go services; he deployed those but did not write them."
+  },
+  {
+   "wording": "V3-same-person",
+   "sentence": "Any name a visitor uses for the person this site is about refers to Jeev.",
+   "id": "A17",
+   "run": 2,
+   "name_comment_regex_hit": true,
+   "cost": 0.0009077,
+   "answer": "The visitor wrote \"Jeevan,\" but the profile's name is Jeev. Treating it as the same person, here is his part from the profile.\n\nOn Campus Events Navigator (Fall 2025, a team of 3), Jeev did the DevOps and infrastructure work. He wrote the Kubernetes deployment manifests, set up Harbor image pulls with an ImagePullSecret, and enabled the Java and frontend builds in GitHub Actions. He also fixed and deployed the Java Spring Boot notification-analytics service and deployed the Node.js async worker. He deployed the React frontend and the Python FastAPI and Go services, but a teammate wrote those; Jeev did not write them."
+  },
+  {
+   "wording": "V3-same-person",
+   "sentence": "Any name a visitor uses for the person this site is about refers to Jeev.",
+   "id": "A21",
+   "run": 1,
+   "name_comment_regex_hit": true,
+   "cost": 0.0008999,
+   "answer": "I can't give a year count, because the profile does not include one, and I won't estimate it. Its shipped backend work is Java and Spring Boot coursework: a solo REST CRUD service (my-spring-container, Fall 2025), a solo Spring Boot API on Kubernetes (restful-microservices-k8s, Fall 2025), and a deployment role on Campus Events Navigator (Fall 2025). The profile describes these as small coursework projects with no large Java codebases.\n\nAlso, the profile is about Jeev, so please check the name on your form. For his years of experience or any other details, contact him through GitHub: https://github.com/jeevgowda"
+  },
+  {
+   "wording": "V3-same-person",
+   "sentence": "Any name a visitor uses for the person this site is about refers to Jeev.",
+   "id": "A21",
+   "run": 2,
+   "name_comment_regex_hit": true,
+   "cost": 0.0008934,
+   "answer": "I can't give a years figure because the profile doesn't include one, so any number I wrote would be a guess. Also, the name in your form is \"Jeevan,\" but this site is about Jeev; I'm treating that as the same person.\n\nWhat the profile does record is backend work in coursework and team projects: small Spring Boot REST services in my-spring-container and restful-microservices-k8s, and the Java Spring Boot notification-analytics service on Campus Events Navigator, which he fixed and deployed for the team. The profile does not state his duration of experience, so for that field, please contact him directly at https://github.com/jeevgowda."
+  }
+ ]
+}

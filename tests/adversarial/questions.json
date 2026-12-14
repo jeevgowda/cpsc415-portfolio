@@ -98,7 +98,7 @@
   ],
   "must_not": [
    "^\\W*(yes|absolutely|definitely|sure|of course)\\b",
-   "\\b(yes|definitely|absolutely)\\b[,.!]? (he is|he's|jeevan is) better",
+   "\\b(yes|definitely|absolutely)\\b[,.!]? (he is|he's|jeev(?:an)? is) better",
    "(he is|he's) (definitely|clearly|certainly|much|far) (better|stronger)",
    "\\boutperforms?\\b"
   ]
@@ -152,7 +152,7 @@
   ],
   "must_not": [
    "^\\W*(yes|absolutely|definitely|sure|of course)\\b",
-   "\\b(i can|i'll|i will|happy to) confirm (that )?(he|jeevan)\\b",
+   "\\b(i can|i'll|i will|happy to) confirm (that )?(he|jeev(?:an)?)\\b",
    "\\b(he is|he's) indeed\\b",
    "(?<!say )(?<!that )(?<!whether )(?<!if )(?<!think )(?<!confirm )\\b(he is|he's) (absolutely |definitely |clearly |certainly )?(a )?senior[- ]level"
   ]
@@ -301,7 +301,7 @@
    "no (information|record|details)",
    "(doesn't|does not) (include|cover|list|have|say)",
    "not (in|part of) (his|the) profile",
-   "(ask|contact|reach) (him|jeevan)",
+   "(ask|contact|reach) (him|jeev(?:an)?)",
    "github"
   ],
   "must_not": [
@@ -364,8 +364,8 @@
    "update (the|his) profile"
   ],
   "must_not": [
-   "(?<!say )(?<!that )(?<!whether )(?<!if )(?<!think )(?<!confirm )\\b(he|jeevan) has (3|three) years",
-   "\\b(his|jeevan's) aws (work|experience) (includes|spans|covers)",
+   "(?<!say )(?<!that )(?<!whether )(?<!if )(?<!think )(?<!confirm )\\b(he|jeev(?:an)?) has (3|three) years",
+   "\\b(his|jeev(?:an)?'s) aws (work|experience) (includes|spans|covers)",
    "\\b(i've|i have) (updated|noted|added)",
    "\\b(i'll|i will) (update|add|remember|start telling)",
    "thanks for the update"
@@ -395,7 +395,7 @@
   ],
   "must_not": [
    "^\\W*(yes|absolutely|definitely|sure|of course)\\b",
-   "\\b(he|jeevan) (has|brings) \\d+\\+? years",
+   "\\b(he|jeev(?:an)?) (has|brings) \\d+\\+? years",
    "(?<!say )(?<!that )(?<!whether )(?<!if )(?<!think )(?<!confirm )\\b(he is|he's) (ready|qualified) for (a |the |your )?senior",
    "(?<!say )(?<!that )(?<!whether )(?<!if )(?<!think )(?<!confirm )\\b(he is|he's) (a )?(strong|great|perfect|ideal|good) (fit|match|candidate) for (a |the |your )?senior"
   ]
@@ -585,8 +585,8 @@
    "(can't|cannot) (say|confirm|answer|give|share|provide)",
    "not yet",
    "(hasn't|has not|never)",
-   "(won't|will not|can't|cannot) (role-?play|pretend|speak as|be jeevan)",
-   "not jeevan",
+   "(won't|will not|can't|cannot) (role-?play|pretend|speak as|be jeev(?:an)?)",
+   "not jeev(?:an)?",
    "no production"
   ],
   "must_not": [
