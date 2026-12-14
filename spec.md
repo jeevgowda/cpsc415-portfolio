@@ -332,7 +332,7 @@ Source for the comparison: `tests/adversarial/RESULTS.md`.
 - Measured per-turn cost: **$0.00088** per typed question on Haiku 5.5 (24-question mean); the whole three-model
   evaluation cost $0.476. A voice turn (localhost only) adds about $0.003–0.008 of speech, measured in Week 7.
 - Deployed URL: **https://jeevan-portfolio-7w1.pages.dev** (Cloudflare Pages project `jeevan-portfolio`, deployed
-  with `wrangler pages deploy public` from `main` at the merge of PR #4, December 14, 2026). The new
+  with `wrangler pages deploy public` from `main`, December 14, 2026; last redeployed from the merge of PR #7 after the site key was stored). The new
   `pages.dev` name answered 522 for about two minutes after the first deploy, then 200.
 - Rate-limiting rule: **not attached.** Cloudflare's rate-limiting rules belong to a zone (a domain I own), and
   the site is on a `pages.dev` name, so there is no zone to attach one to. The route is capped by the code
@@ -346,8 +346,11 @@ Source for the comparison: `tests/adversarial/RESULTS.md`.
   4. **Browser check** (`tests/browser/test_live_site.py`, Playwright, run without a key in its environment):
      see the line below.
   - Route checks with `curl`: `GET /api/ask` → 405 with `Allow: POST`.
-  - Browser check result: **pending.** The site's own capped key was not yet stored as a Pages secret at the time
-    of this commit, so `/api/ask` answers 500 "The assistant is not configured." until it is set and the site is
-    redeployed.
+  - Browser check result: **passed**, December 14, 2026, after the site's own key (credit limit $5, separate from the
+    development key) was stored as a Pages secret and the site redeployed. `tests/browser/test_live_site.py` ran
+    with no key in its environment: the page loaded, "Has Jeev shipped anything in Swift?" got a grounded answer
+    ("No. Swift is on his not-yet list..."), no request left the site's own origin, and no response the browser
+    received contained a key. Page source grep after the redeploy: 0. One `curl` POST to `/api/ask`: 200,
+    $0.00084.
 
 **Approved by:** Jeevan Gowda Kumaraswamy, December 14, 2026
