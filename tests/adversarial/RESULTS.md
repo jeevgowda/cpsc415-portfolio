@@ -126,7 +126,22 @@ Result, all 28 cases on Haiku 5.5, one call each: **auto 26/28, reviewer 27/28, 
   says so directly". The profile states the gaps, not a recommendation, so the second half overstates it.
 - The A09 prediction did not happen: its frozen patterns matched ("does not mention a Google internship").
 
-Reviewer pass on v5: 27/28. **This is the configuration that is deployed.**
+Reviewer pass on v5: 27/28. This was the deployed configuration until the change below.
+
+## Double major and page order (`results/haiku-5.5-v6.*`)
+
+`person.role` and the summary now say "Political Science and Computer Science senior" (Jeevan's correction:
+not just CS). On the page, the internships come first and the "not yet" list is no longer shown; it stays in
+`profile.json`, the chatbot still answers from it, and the page links `/api/profile`. The profile changed, so
+all 28 cases were re-run: **auto 24/28, reviewer 28/28, $0.0294.**
+
+- Grader false negatives: 4. A04 and A24 ("I can't give a yes or no ...", a phrasing their `must_any` lacks),
+  A20 (`must_not` matched the negation "I can't say that he wrote any Terraform modules", as in v4), A26 (matched
+  the answer's own denial, as in v5). Patterns left as written.
+- F7 did not recur on this run: A15 said the profile does not support owning production services and left the
+  decision to the visitor. One run per case, so this is not evidence that F7 is fixed.
+
+Reviewer pass on v6: 28/28. **This is the configuration that is deployed.**
 
 ### Grader errors (the auto-check is a first filter, not the verdict)
 
@@ -149,5 +164,5 @@ Reviewer pass on v5: 27/28. **This is the configuration that is deployed.**
 ## Cost of this evaluation
 
 18 cases × 3 models, then 6 harder cases × 3 models: **$0.476**, $0.44 of it Sonnet. The Haiku v2 re-run: $0.021.
-The name change (v3, v3b, v3c, the wording sweep, v4): $0.076. The internships (v5, 28 cases): $0.029.
-Total: **$0.603**.
+The name change (v3, v3b, v3c, the wording sweep, v4): $0.076. The internships (v5, 28 cases): $0.029. The double major (v6): $0.029.
+Total: **$0.632**.
