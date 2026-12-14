@@ -86,11 +86,7 @@ export function renderPage(profile) {
   ${safeUrl(github) ? `<p><a href="${esc(github)}">GitHub: ${esc(github)}</a></p>` : ""}
 </header>
 <main id="main">
-${Array.isArray(profile.experience) && profile.experience.length ? `<section aria-labelledby="experience-heading">
-  <h2 id="experience-heading">Internships</h2>
-${list(profile.experience, renderExperience)}
-</section>
-` : ""}<section aria-labelledby="ask-heading">
+<section aria-labelledby="ask-heading">
   <h2 id="ask-heading">Ask the chatbot</h2>
   <p class="note">Answers come only from the profile (the full version, including what he has not done yet, is at <a href="/api/profile">/api/profile</a>); it says so when it does not know.</p>
   <noscript><p>The chatbot needs JavaScript. Everything else on this page works without it.</p></noscript>
@@ -101,7 +97,11 @@ ${list(profile.experience, renderExperience)}
   </form>
   <div id="chat-log" class="chat-log" role="log" aria-live="polite"></div>
 </section>
-<section aria-labelledby="projects-heading">
+${Array.isArray(profile.experience) && profile.experience.length ? `<section aria-labelledby="experience-heading">
+  <h2 id="experience-heading">Internships</h2>
+${list(profile.experience, renderExperience)}
+</section>
+` : ""}<section aria-labelledby="projects-heading">
   <h2 id="projects-heading">Projects</h2>
 ${list(profile.projects, renderProject)}
 </section>

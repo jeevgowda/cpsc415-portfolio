@@ -52,9 +52,9 @@ test("experience renders escaped in its own section, and the section is omitted 
     assert.ok(!html.includes(raw), `${raw} was not escaped`);
     assert.ok(html.includes(raw.replace("<", "&lt;").replace(">", "&gt;")), `${raw} is missing`);
   }
-  assert.ok(html.indexOf('id="main"') < html.indexOf("experience-heading"), "internships come first in main");
-  assert.ok(html.indexOf("experience-heading") < html.indexOf("ask-heading"));
-  assert.ok(html.indexOf("ask-heading") < html.indexOf("projects-heading"));
+  assert.ok(html.indexOf('id="main"') < html.indexOf("ask-heading"), "the chatbot comes first in main");
+  assert.ok(html.indexOf("ask-heading") < html.indexOf("experience-heading"));
+  assert.ok(html.indexOf("experience-heading") < html.indexOf("projects-heading"));
   const none = renderPage({ ...sample, experience: [] });
   assert.ok(!none.includes("experience-heading"));
   assert.ok(!renderPage({ ...sample, experience: undefined }).includes("experience-heading"));

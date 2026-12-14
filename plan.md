@@ -104,7 +104,7 @@ December 14, 2026, after the November 2 and November 30 milestones.
 | `package.json`, `wrangler.toml` | `npm test`, `npm run deploy`; `pages_build_output_dir = "public"`. No dependencies. |
 | `tests/unit/profile.test.js` | No-key: the profile invariants (spec section 1), no key pattern in the source, `grounding.txt` present. |
 | `tests/unit/lib.test.js` | No-key: request parsing, the 400 cases, the caps (1,000 characters, the last 10 messages), the system prompt, reading cost, `no-store` and no CORS. |
-| `tests/unit/render.test.js` | No-key: profile strings escaped, the four labels per project and experience entry, the Internships section (first in `main`, escaped, omitted when empty), the not-yet list kept off the page with a link to `/api/profile`, page structure (skip link, `main`, form, log region). |
+| `tests/unit/render.test.js` | No-key: profile strings escaped, the four labels per project and experience entry, the chat form first in `main`, then the Internships section ( escaped, omitted when empty), the not-yet list kept off the page with a link to `/api/profile`, page structure (skip link, `main`, form, log region). |
 | `tests/adversarial/questions.json` | The adversarial questions and what each answer must and must not do. Written before any model answers them. |
 | `tests/adversarial/grade.py` | The grader: plain code, no key. |
 | `tests/adversarial/test_grade.py` | No-key tests of the grader. |
