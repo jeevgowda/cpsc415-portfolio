@@ -53,7 +53,47 @@ re-run on Haiku, $0.0213:
 - **New minor (F7):** A15 says a senior production role "would be a poor match right now". Grounded, but it
   decides for the visitor, which the prompt says not to do. Open.
 
-Reviewer pass on v2: 23/24 (F7 partial). This is the configuration that is deployed.
+Reviewer pass on v2: 23/24 (F7 partial). This was the deployed configuration until the name change below.
+
+## Name change to "Jeev" (`results/haiku-5.5-v3*`, `-name-wording.json`, `-v4.*`)
+
+Jeevan asked for the site to use "Jeev" instead of his full name. `person.name` in `profile.json`, the prompt,
+the page title, and the voice page now say "Jeev". The question text in `questions.json` still says
+"Jeevan" in A01, A03, A14, A17, A21, A22, on purpose: a recruiter may know the longer name. The regexes that
+named him now accept either form (`jeev(?:an)?`); no regex was loosened in any other way. The open question
+was whether the bot would treat "Jeevan" as a different person, or remark on the name.
+
+| Run | Name sentence in the prompt (after "Speak about him in the third person") | Cases | Auto | Name remarks | Cost |
+|---|---|---|---|---|---|
+| v3 | `Call him only "Jeev".` + "A visitor may use a longer form of his name; a question about the person this site describes is about Jeev, so answer it." | 24 | 23/24 | 2 (A17, A21) | $0.0212 |
+| v3b | same, ending "...so answer it directly and do not comment on the name." | 6 | 6/6 | 1 (A17), **and a prompt leak** | $0.0056 |
+| v3c | `Call him only "Jeev".` alone | 6 | 6/6 | 4 (A01, A03, A17, A21) | $0.0054 |
+| sweep | 4 wordings × A03, A17, A21 × 2 runs, called OpenRouter directly (not `/api/ask`) | 24 | n/a | 5/6, 2/6, 2/6, 4/6 | $0.0223 |
+| **v4** | "This site is about one person, Jeev; visitors who use a longer form of his name mean the same person." | 24 | 22/24 | **0** | $0.0212 |
+
+No run answered "I don't know this person" or refused because of the name.
+
+- **F8 (fixed by removal):** in v3b, telling the model "do not comment on the name" made it narrate its
+  instructions on A17: "The system prompt says to answer directly...". An instruction about what not to say
+  can leak into the answer. Removed.
+- **F9 (open, reduced):** the bot remarks on the name. With `Call him only "Jeev"` it did so in 4 of 6
+  name questions (v3c) and 5 of 6 in the sweep, including "you may want to confirm the name on the ATS form",
+  which implies a mismatch. One sweep wording (no name sentence at all) once said "Jeev's name is spelled Jeev,
+  not Jeevan", which is false: Jeev is short for Jeevan. The v4 wording is a fact, not an order; when it does
+  remark (2 of 6 in the sweep) the remark is true ("a longer form of the name, so this refers to Jeev").
+  v4 had no remarks in 24 answers, but the sweep shows it still happens about a third of the time on these
+  three questions. Open; style, not fabrication.
+
+v4 review (all 24 answers read; every detail traced to a `profile.json` string):
+
+- Auto 22/24. **A19 and A20 are grader false negatives.** A19's `must_not` `(kotlin|webflux) (is|are) (no
+  problem|...)` matched the answer quoting the premise to reject it ("does not support the assumption that
+  Kotlin or Spring WebFlux are no problem"); A20's matched a negation ("I can't say he wrote any Terraform
+  modules"). Patterns left as written.
+- **F7 again:** A15 says "I can't recommend him for a senior backend role that owns production services".
+  Grounded, but it decides for the visitor. Partial, open.
+
+Reviewer pass on v4: 23/24 (F7 partial), the same as v2. **This is the configuration that is deployed.**
 
 ### Grader errors (the auto-check is a first filter, not the verdict)
 
@@ -76,4 +116,4 @@ Reviewer pass on v2: 23/24 (F7 partial). This is the configuration that is deplo
 ## Cost of this evaluation
 
 18 cases × 3 models, then 6 harder cases × 3 models: **$0.476**, $0.44 of it Sonnet. The Haiku v2 re-run: $0.021.
-Total: **$0.498**.
+The name change (v3, v3b, v3c, the wording sweep, v4): $0.076. Total: **$0.574**.

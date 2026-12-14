@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-14",
   "person": {
-    "name": "Jeevan Gowda Kumaraswamy",
+    "name": "Jeev",
     "role": "Computer Science senior, Trinity College (Hartford, CT)",
     "summary": "Computer Science senior who did the backend and DevOps side (Java, Spring Boot, Docker, Kubernetes) of coursework projects, and in Fall 2026 built small AI-enabled Python apps with tests and evals, using Claude Code as the coding agent.",
     "links": {
@@ -119,7 +119,7 @@
       "repo": "https://github.com/jeevgowda/cpsc415-portfolio",
       "what_is_this": "A hold-to-talk page that transcribes a spoken question, answers it from profile.json, and speaks the answer. I compared two transcribers, Whisper and Scribe, by word error rate computed in code, and two voices, en-US-Harper and en-IN-Priya.",
       "why_this_choice": "I measured instead of guessing: a clip fails above a 0.15 word error rate or if my name or '415' is missing. Whisper is the default because Scribe cost about 19 times as much on the same five clips.",
-      "what_breaks": "Whisper heard 'CPSC 415' as 'CBSC 415' in two runs and added 'Thank you.' to trailing silence; I left that clip failing in the eval on purpose. On a live microphone turn it heard 'Jeevan' as 'Jamin', and the chatbot replied that it knew no one by that name.",
+      "what_breaks": "Whisper heard 'CPSC 415' as 'CBSC 415' in two runs and added 'Thank you.' to trailing silence; I left that clip failing in the eval on purpose. On a live microphone turn it heard my name as 'Jamin', and the chatbot replied that it knew no one by that name.",
       "what_did_i_learn": "One voice turn cost about $0.003 to $0.008, and speech was about 90% of it, so the three-sentence answer cap is also the cost cap. A Playwright check confirmed the browser sends no Authorization header and never calls OpenRouter directly."
     },
     {
@@ -284,5 +284,5 @@
     "location preferences",
     "anything personal (age, family, health, religion, politics)"
   ],
-  "contact": "Reach Jeevan through GitHub: https://github.com/jeevgowda"
+  "contact": "Reach Jeev through GitHub: https://github.com/jeevgowda"
 }
