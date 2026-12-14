@@ -327,8 +327,23 @@ Source for the comparison: `tests/adversarial/RESULTS.md`.
 - Model decision: `anthropic/claude-haiku-5.5` (section 3).
 - Measured per-turn cost: **$0.00088** per typed question on Haiku 5.5 (24-question mean); the whole three-model
   evaluation cost $0.476. A voice turn (localhost only) adds about $0.003–0.008 of speech, measured in Week 7.
-- Deployed URL: (lead fills)
-- Rate-limiting rule: (lead fills: attached to a custom domain, or not possible on `pages.dev`)
-- Four checks: (lead fills)
+- Deployed URL: **https://jeevan-portfolio-7w1.pages.dev** (Cloudflare Pages project `jeevan-portfolio`, deployed
+  with `wrangler pages deploy public` from `main` at the merge of PR #4, December 14, 2026). The new
+  `pages.dev` name answered 522 for about two minutes after the first deploy, then 200.
+- Rate-limiting rule: **not attached.** Cloudflare's rate-limiting rules belong to a zone (a domain I own), and
+  the site is on a `pages.dev` name, so there is no zone to attach one to. The route is capped by the code
+  (10 messages, 1,000 characters, 16 KB, `max_tokens` 800) and the total by the site key's $5 limit. Open gap:
+  a custom domain would allow a per-IP rule.
+- Four checks (December 14, against the live URL):
+  1. **Page source:** `curl -s https://jeevan-portfolio-7w1.pages.dev/ | grep -c sk-or` → 0.
+  2. **Network tab:** covered by check 4's request log (every request the page makes is recorded).
+  3. **Grep of the build and the history:** `git log -p --all | grep -cE 'sk-or-v1-[A-Za-z0-9]{20,}'` → 0;
+     the same pattern over `public/` and `functions/` (the uploaded build) → 0; `git grep` over tracked files → 0.
+  4. **Browser check** (`tests/browser/test_live_site.py`, Playwright, run without a key in its environment):
+     see the line below.
+  - Route checks with `curl`: `GET /api/ask` → 405 with `Allow: POST`.
+  - Browser check result: **pending.** The site's own capped key was not yet stored as a Pages secret at the time
+    of this commit, so `/api/ask` answers 500 "The assistant is not configured." until it is set and the site is
+    redeployed.
 
 **Approved by:** _(pending: Jeevan to approve)_
