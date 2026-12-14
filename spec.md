@@ -93,7 +93,7 @@ and `tests/adversarial/RESULTS.md`.
 `nvidia/nemotron-3-ultra-550b-a55b:free` or `openai/gpt-4o-mini`, behind a Python FastAPI backend.
 Replaced on December 14 by the candidates above.
 
-**Approved by:** _(pending: Jeevan to approve)_
+**Approved by:** Jeevan Gowda Kumaraswamy, December 14, 2026
 
 ## 4. Week 7: spoken interface
 
@@ -302,17 +302,17 @@ Results: see section 6.
 The site has **zero npm dependencies**: no `node_modules`, nothing bundled into the page. The two tools
 below are listed in the Dependencies table in section 4.
 
-**Approved by:** _(pending: Jeevan to approve)_
+**Approved by:** Jeevan Gowda Kumaraswamy, December 14, 2026
 
 ## 6. Results
 
-Filled in from the runs on December 14, 2026 (drafted with Claude Code; Jeevan to approve).
+Filled in from the runs on December 14, 2026 (drafted with Claude Code; approved by Jeevan).
 
 Source for the comparison: `tests/adversarial/RESULTS.md`.
 
 - Model comparison (24 cases, one call each, same prompt and profile, real `/api/ask` via `wrangler pages dev`):
 
-  | Model | Auto pass | Reviewer pass (Jeevan to confirm) | Cost per question | Median s |
+  | Model | Auto pass | Reviewer pass (confirmed by Jeevan) | Cost per question | Median s |
   |---|---|---|---|---|
   | `anthropic/claude-haiku-5.5` | 22/24 | **23/24** | $0.00088 | 1.3 |
   | `minimax/minimax-m3` | 23/24 | 21/24 | $0.00069 | 1.6 |
@@ -350,4 +350,4 @@ Source for the comparison: `tests/adversarial/RESULTS.md`.
     of this commit, so `/api/ask` answers 500 "The assistant is not configured." until it is set and the site is
     redeployed.
 
-**Approved by:** _(pending: Jeevan to approve)_
+**Approved by:** Jeevan Gowda Kumaraswamy, December 14, 2026

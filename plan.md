@@ -183,4 +183,5 @@ Estimated total: **about $0.17, under $0.20**; Sonnet is most of it.
 | browser check against the live URL | no `Authorization` header and no provider request from the browser |
 
 ### Approved by
-_(pending: Jeevan to approve)_
+Jeevan Gowda Kumaraswamy
+Date: December 14, 2026
