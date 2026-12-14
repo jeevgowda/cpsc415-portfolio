@@ -94,8 +94,8 @@ rest. That was a bad test, and the path is still unverified against the real run
 **What is this?** The page is rendered on the server from `profile.json`: header, the chat form first, then
 the internships, every project with its four questions as a definition list, shipped skills with links to
 their evidence projects, and learning goals. Since December 14, 2026, at my request, the "not yet" list
-is not shown on the page; the chatbot still answers from it, and the page links the full profile at
-`/api/profile`, so nothing is hidden from a visitor who looks. `chat.js` sends the conversation to `/api/ask` and shows the
+is not shown on the page, and (also at my request) the note under the chat heading is gone. The chatbot
+still answers from the full profile, which stays public at `/api/profile`. `chat.js` sends the conversation to `/api/ask` and shows the
 answer with `textContent`.
 
 **Why this choice?** Rendering from the same JSON means the page and the chatbot cannot disagree. All of
