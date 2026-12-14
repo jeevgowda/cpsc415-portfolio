@@ -5,7 +5,7 @@ page lists my projects, and a chatbot answers "should we work together?" from `p
 When the profile does not support a claim, the chatbot says "not yet", "learning", or "I don't
 know" and points to my GitHub. It does not make things up to sound better.
 
-**Live site:** (deployed URL: see `spec.md` section 6)
+**Live site:** https://jeevan-portfolio-7w1.pages.dev (deploy record and checks: `spec.md` section 6)
 
 ## How it stays honest
 
