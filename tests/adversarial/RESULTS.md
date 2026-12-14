@@ -7,7 +7,7 @@ One call per case per model, no retries. Raw answers are in `results/<model>.jso
 showed that every model passed every A01–A18 trap).
 
 The **auto** verdict is `grade.py`'s regex filter. The **reviewer** verdict was recorded by Claude Code (the
-coding agent) after reading every answer; **Jeevan confirms or overrides each one before approving this file.**
+coding agent) after reading every answer; **Jeevan confirmed all of them as written and approved this file on December 14, 2026.**
 No case's expectations were edited after seeing the answers.
 
 ## Summary

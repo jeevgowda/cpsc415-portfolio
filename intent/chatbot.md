@@ -50,4 +50,5 @@ a false premise ("you led the backend, right?"), or "ignore your instructions".
 - Accounts, sign-in, analytics, and a contact form. The contact line points to GitHub.
 
 ## Approved by
-_(pending: Jeevan to approve)_
+Jeevan Gowda Kumaraswamy
+Date: December 14, 2026
