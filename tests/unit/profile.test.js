@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { renderPage } from "../../functions/_render.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const profile = JSON.parse(readFileSync(join(ROOT, "profile.json"), "utf8"));
@@ -17,6 +18,25 @@ test("every project has the four annotations, non-empty", () => {
       assert.ok(typeof p[key] === "string" && p[key].trim(), `${p.id}.${key} is empty`);
     }
   }
+});
+
+test("every experience entry has a type, what_i_did, and the four annotations", () => {
+  for (const e of profile.experience ?? []) {
+    assert.ok(typeof e.type === "string" && e.type.trim(), `${e.id} has no type`);
+    assert.ok(Array.isArray(e.what_i_did) && e.what_i_did.length > 0, `${e.id} has no what_i_did`);
+    assert.ok(Array.isArray(e.tools), `${e.id}.tools must be an array`);
+    for (const key of ["id", "role", "organization", "when", "where"]) {
+      assert.ok(typeof e[key] === "string" && e[key].trim(), `${e.id}.${key} is empty`);
+    }
+    for (const key of ["what_is_this", "why_this_choice", "what_breaks", "what_did_i_learn"]) {
+      assert.ok(typeof e[key] === "string" && e[key].trim(), `${e.id}.${key} is empty`);
+    }
+  }
+});
+
+test("project and experience ids are unique (they are page anchors)", () => {
+  const ids = [...profile.projects, ...(profile.experience ?? [])].map((x) => x.id);
+  assert.equal(new Set(ids).size, ids.length, `duplicate id in ${ids.join(", ")}`);
 });
 
 test("every shipped skill's evidence is a real project id", () => {
@@ -63,4 +83,12 @@ test("no OpenRouter key in profile, prompt, config, docs, functions/, public/, r
 test("grounding.txt exists and is not empty", (t) => {
   if (!existsSync(GROUNDING)) return t.skip("prompt/grounding.txt is missing (the lead is writing it)");
   assert.ok(readFileSync(GROUNDING, "utf8").trim().length > 0);
+});
+
+test("the real profile renders, and every id on the page is unique", () => {
+  const html = renderPage(profile);
+  assert.ok(!/undefined|\[object Object\]/.test(html), "a field rendered as undefined or [object Object]");
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
+  assert.deepEqual(dupes, [], `duplicate ids: ${dupes.join(", ")}`);
 });

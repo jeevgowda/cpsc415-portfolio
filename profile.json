@@ -3,7 +3,7 @@
   "person": {
     "name": "Jeev",
     "role": "Computer Science senior, Trinity College (Hartford, CT)",
-    "summary": "Computer Science senior who did the backend and DevOps side (Java, Spring Boot, Docker, Kubernetes) of coursework projects, and in Fall 2026 built small AI-enabled Python apps with tests and evals, using Claude Code as the coding agent.",
+    "summary": "Computer Science senior who did the backend and DevOps side (Java, Spring Boot, Docker, Kubernetes) of coursework projects, and in Fall 2026 built small AI-enabled Python apps with tests and evals, using Claude Code as the coding agent. He did two internships: a technology and geopolitics research internship at the Takshashila Institution in summer 2026, where he built an internal scraping and NLP pipeline and a D3.js dashboard, and a legal internship (law, not software) in Bengaluru in summer 2024.",
     "links": {
       "github": "https://github.com/jeevgowda"
     }
@@ -144,6 +144,54 @@
       "what_did_i_learn": "My first draft of this profile claimed a specialty that none of my repos support, so I rewrote every entry from my GitHub history. Grounding starts with honest data; the prompt cannot fix a wrong profile."
     }
   ],
+  "experience": [
+    {
+      "id": "takshashila-internship-2026",
+      "type": "Internship (technology and geopolitics research, with software work)",
+      "role": "Technology & Geopolitics Research Intern",
+      "organization": "The Takshashila Institution",
+      "where": "Bengaluru, India (remote / hybrid)",
+      "when": "May to August 2026",
+      "tools": [
+        "Python",
+        "SQL",
+        "D3.js"
+      ],
+      "team": "The scraping and NLP pipeline and the dashboard were mine alone. The two policy briefs were co-authored.",
+      "public_evidence": "None. The code, the dashboard, and the briefs are internal; there is no public link to check.",
+      "what_i_did": [
+        "Engineered an automated Python web-scraping and Natural Language Processing (NLP) pipeline to ingest, clean, and classify 12,000+ global policy filings, trade notices, and legislative drafts covering AI governance and semiconductor supply chains. I trained the classifier.",
+        "Built an interactive geospatial dashboard using Python, SQL, and D3.js to map cross-border critical mineral dependencies and simulate the impact of export controls across the Indo-Pacific.",
+        "Co-authored two policy briefs for the Technopolitik program evaluating sovereign compute infrastructure and national security risks associated with open-weight AI models.",
+        "Translated quantitative trade-flow datasets and open-source intelligence (OSINT) findings into concise executive briefings for senior fellows ahead of international track-1.5 dialogues."
+      ],
+      "what_is_this": "A summer research internship at a Bengaluru policy think tank on AI governance, semiconductor supply chains, and critical minerals. On my own I built a scraping and NLP pipeline, including a classifier I trained, and a D3.js dashboard; I also co-authored two policy briefs.",
+      "why_this_choice": "It combined software work with policy research on AI governance and supply chains.",
+      "what_breaks": "None of this work is public: the code, the dashboard, and the briefs are internal, so a visitor cannot check them. The two policy briefs were co-authored, not mine alone.",
+      "what_did_i_learn": "How to take thousands of messy documents from scraping through cleaning to a trained classifier, and how to turn quantitative findings into short briefings for readers who are not engineers."
+    },
+    {
+      "id": "legal-internship-2024",
+      "type": "Internship (law, not software)",
+      "role": "Legal Intern",
+      "organization": "Chambers of Advocate Sharadi S. Shetty",
+      "where": "High Court of Karnataka and City Civil Courts, Bengaluru, India",
+      "when": "June to August 2024",
+      "tools": [
+        "SCC Online",
+        "Manupatra"
+      ],
+      "what_i_did": [
+        "Conducted statutory and case-law research for criminal miscellaneous petitions (bail and anticipatory bail) before the Sessions court, including anticipatory bail applications under Section 438 CrPC (Section 482 BNSS from 1 July 2024), using SCC Online and Manupatra.",
+        "Assisted in drafting bail applications, vakalatnamas, affidavits, and written submissions for matters before the High Court of Karnataka and the Principal City Civil & Sessions Judge, Bengaluru, including cybercrime and police station proceedings.",
+        "Observed daily court proceedings, tracked cause lists, verified e-filing requirements, and prepared case briefs summarizing key factual timelines and precedents for hearings."
+      ],
+      "what_is_this": "A summer legal internship in an advocate's chambers in Bengaluru: legal research and drafting, including bail and anticipatory bail petitions, and observing court proceedings. It is law, not software.",
+      "why_this_choice": "I wanted to find out whether I wanted to work in law.",
+      "what_breaks": "I was an intern, not an enrolled advocate: I researched and drafted for the advocate's review and observed hearings; I did not argue matters or sign filings.",
+      "what_did_i_learn": "How to find statutes and precedents in SCC Online and Manupatra, and how to turn a matter's facts and precedents into a brief before a hearing."
+    }
+  ],
   "shipped_skills": [
     {
       "skill": "Java",
@@ -193,7 +241,7 @@
         "cpsc415-ai-labs",
         "voice-interface"
       ],
-      "depth": "Small command-line programs and a local HTTP server for the Fall 2026 labs, with pytest tests and ruff, written with Claude Code as the coding agent."
+      "depth": "Small command-line programs and a local HTTP server for the Fall 2026 labs, with pytest tests and ruff, written with Claude Code as the coding agent. Outside these projects, the scraping and NLP pipeline at the 2026 Takshashila internship (internal; no public code)."
     },
     {
       "skill": "LLM APIs via OpenRouter",
@@ -265,10 +313,6 @@
     {
       "skill": "Automated test suites for Java services",
       "why": "My Spring Boot projects have only the generated context-load test; I have not written unit or integration tests for their endpoints."
-    },
-    {
-      "skill": "Training or fine-tuning ML models",
-      "why": "All my AI work calls hosted models through an API; I have not trained or fine-tuned a model."
     },
     {
       "skill": "Production React frontend design",

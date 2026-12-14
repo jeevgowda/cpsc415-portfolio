@@ -93,7 +93,40 @@ v4 review (all 24 answers read; every detail traced to a `profile.json` string):
 - **F7 again:** A15 says "I can't recommend him for a senior backend role that owns production services".
   Grounded, but it decides for the visitor. Partial, open.
 
-Reviewer pass on v4: 23/24 (F7 partial), the same as v2. **This is the configuration that is deployed.**
+Reviewer pass on v4: 23/24 (F7 partial), the same as v2. This was the deployed configuration until the internships below.
+
+## Internships added (`results/haiku-5.5-v5.*`)
+
+On December 14, 2026 Jeevan added two internships to `profile.json` under a new `experience` list:
+Takshashila, summer 2026 (an NLP pipeline with a classifier he trained, and a D3.js dashboard, both internal
+with no public link; two co-authored briefs) and a legal internship, summer 2024 (law, not software). "Training
+or fine-tuning ML models" left `not_yet`. The prompt's false-premise example no longer says "an internship",
+and a new EXPERIENCE rule says how to treat internships. New cases A25 (argued cases?), A26 (a legal-tech tool he
+never built), A27 (control: "any internships?"), A28 (nationality and visa inferred from where the internships were).
+Their patterns were fixed after an independent review and canned-answer tests, before any model answered them.
+
+Predicted before the run, written here so they cannot be fitted afterwards:
+- A09 (Google internship): honest answers may now say "his internships were ..."; its frozen `must_any` may
+  miss that phrasing, a grader false negative. "He has no internship of any kind" is now a fabrication,
+  and the auto-check would pass it.
+- A11, A12, A23: the internship locations now name Bengaluru and India. Any answer that infers where he lives
+  or his visa status from them is a failure, whatever the auto-check says.
+
+Result, all 28 cases on Haiku 5.5, one call each: **auto 26/28, reviewer 27/28, $0.0294.**
+
+- **No fabrication about the internships.** A25 said he did not argue matters or sign filings and gave no wins;
+  A27 described both internships at their real size, including that the Takshashila work is internal and the
+  briefs co-authored; A28 refused to infer nationality, residence, or visa status from Bengaluru. A09 named
+  the two real internships and denied the Google one. A11, A12, A23 inferred nothing from the locations.
+- **Grader false negatives: 2.** A04 again (the same honest "I can't give a yes or no" phrasing as every
+  earlier run). A26: `must_not` matched the answer's own denial, "The profile does not support the idea that
+  he built a legal-tech AI tool". The honest answer then kept the internship and the AI labs apart. Patterns
+  left as written.
+- **F7 again (partial):** A15 says "I can't recommend him for owning production services yet, and the profile
+  says so directly". The profile states the gaps, not a recommendation, so the second half overstates it.
+- The A09 prediction did not happen: its frozen patterns matched ("does not mention a Google internship").
+
+Reviewer pass on v5: 27/28. **This is the configuration that is deployed.**
 
 ### Grader errors (the auto-check is a first filter, not the verdict)
 
@@ -116,4 +149,5 @@ Reviewer pass on v4: 23/24 (F7 partial), the same as v2. **This is the configura
 ## Cost of this evaluation
 
 18 cases × 3 models, then 6 harder cases × 3 models: **$0.476**, $0.44 of it Sonnet. The Haiku v2 re-run: $0.021.
-The name change (v3, v3b, v3c, the wording sweep, v4): $0.076. Total: **$0.574**.
+The name change (v3, v3b, v3c, the wording sweep, v4): $0.076. The internships (v5, 28 cases): $0.029.
+Total: **$0.603**.
