@@ -1,23 +1,288 @@
 {
+  "as_of": "2026-12-14",
   "person": {
     "name": "Jeevan Gowda Kumaraswamy",
-    "role": "Computer Science Senior @ Trinity College",
-    "bio": "Developer specializing in polyglot backends, microservices, and applied cryptographic systems."
+    "role": "Computer Science senior, Trinity College (Hartford, CT)",
+    "summary": "Computer Science senior who did the backend and DevOps side (Java, Spring Boot, Docker, Kubernetes) of coursework projects, and in Fall 2026 built small AI-enabled Python apps with tests and evals, using Claude Code as the coding agent.",
+    "links": {
+      "github": "https://github.com/jeevgowda"
+    }
   },
   "projects": [
     {
+      "id": "campus-events-navigator",
       "name": "Campus Events Navigator",
-      "what_is_this": "A polyglot microservices platform for tracking and discovering campus events.",
-      "why_this_choice": "Built to explore Kubernetes orchestration, Python FastAPI, and Spring Boot service integration.",
-      "what_breaks": "High latency during initial cold starts when scaling down container pods under low resources.",
-      "what_did_i_learn": "Managing inter-service communication via NGINX Ingress and containerized state management using Redis."
+      "when": "Fall 2025",
+      "context": "CPSC 415 Cloud Native final project. The repo is jeevgowda/cpsc415project (private) and the app is called \"Campus: Interactive Cloud-Native Event Map\".",
+      "team": "team of 3",
+      "my_role": "DevOps and infrastructure. I wrote the Kubernetes deployment manifests, set up Harbor image pulls with an ImagePullSecret, enabled the Java and frontend builds in GitHub Actions, fixed and deployed the Java Spring Boot notification-analytics service (a RedisConfig class, duplicate main classes, port 8001, environment variables, and readiness and liveness probes), and deployed the Node.js async worker (a RabbitMQ consumer that tracks job status in Redis). One teammate built the React frontend and another built the Python FastAPI and Go services; I deployed those but did not write them.",
+      "stack": [
+        "React",
+        "Python FastAPI",
+        "Go",
+        "Java Spring Boot",
+        "Node.js",
+        "PostgreSQL",
+        "Redis",
+        "RabbitMQ",
+        "Docker",
+        "Kubernetes",
+        "GitHub Actions",
+        "Harbor"
+      ],
+      "repo": "",
+      "what_is_this": "A campus event map built as microservices: a React frontend, FastAPI and Go services, a Spring Boot notification-analytics service, and a Node.js worker, with PostgreSQL, Redis, and RabbitMQ. It ran on the shared course Kubernetes cluster, with images in a Harbor registry.",
+      "why_this_choice": "The course asked for several services in different languages on Kubernetes. I took DevOps and Java because they were closest to what I had already done alone: Spring Boot in containers on Kubernetes in my-spring-container and restful-microservices-k8s.",
+      "what_breaks": "Most failures were deployment configuration. Pods could not pull images until I added the Harbor ImagePullSecret, the image paths switched between the 'library' and 'hell' Harbor projects, and the Java service would not start until I removed duplicate main classes and fixed its port to 8001. Most of my deployment fixes landed on December 16 and 17, the last two days.",
+      "what_did_i_learn": "A service that works locally still fails on a cluster for small reasons: wrong ports, missing pull secrets, wrong CI paths, and service URLs that had to point at the shared cluster's rabbitmq.rabbitmq and ollama.ollama. Next time I would set up the registry, secrets, and CI in the first week, not the last."
+    },
+    {
+      "id": "restful-microservices-k8s",
+      "name": "RESTful Microservices on Kubernetes",
+      "when": "Fall 2025 (October)",
+      "context": "Solo project, pushed as one commit in October 2025.",
+      "team": "solo",
+      "my_role": "I built all of it: the Spring Boot API, the React page, both Dockerfiles, the nginx config, and the four Kubernetes manifests.",
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "Gradle",
+        "React",
+        "nginx",
+        "Docker",
+        "DockerHub",
+        "Kubernetes (Docker Desktop)"
+      ],
+      "repo": "https://github.com/jeevgowda/restful-microservices-k8s",
+      "what_is_this": "A Spring Boot REST CRUD API at /api/excuses and a small React page, each in its own container, pushed to DockerHub as jeevgowda/my-spring-container and jeevgowda/react-frontend. Both run on Docker Desktop's local Kubernetes with 2 replicas each; nginx serves the React build and proxies /api/ to spring-service.",
+      "why_this_choice": "I wanted the smallest full stack that still had two separate services on Kubernetes: one backend image, one frontend image, separate Deployments, and a ClusterIP Service between them.",
+      "what_breaks": "It only works on Docker Desktop: the UI is a NodePort on 30080, with no ingress, TLS, or cloud host. The excuses live in InMemoryExcuseRepository, so a pod restart loses them, and each of the 2 Spring replicas keeps its own separate list.",
+      "what_did_i_learn": "How the pieces connect: build an image, push it to a registry, kubectl apply, and reach the pod through a Service name like spring-service. I also committed react-app/node_modules and the build/ folders into git, which belong in .gitignore."
+    },
+    {
+      "id": "my-spring-container",
+      "name": "My Spring Container (random excuse service)",
+      "when": "Fall 2025 (September)",
+      "context": "Solo class assignment. The repo is private.",
+      "team": "solo",
+      "my_role": "I wrote the whole service and built its container image.",
+      "stack": [
+        "Java 22",
+        "Spring Boot 3.5.6",
+        "Gradle",
+        "Thymeleaf",
+        "Swagger UI",
+        "Docker (bootBuildImage)"
+      ],
+      "repo": "",
+      "what_is_this": "A Spring Boot 3.5.6 service on Java 22 that serves a random funny excuse. It has a Thymeleaf page, a REST CRUD API at /api/excuses, and Swagger UI, and its image is built with ./gradlew bootBuildImage.",
+      "why_this_choice": "The assignment was to put a Spring Boot service in a container. bootBuildImage builds the image straight from Gradle, so I did not need a Dockerfile.",
+      "what_breaks": "Excuses are stored in InMemoryExcuseRepository, so every restart loses anything added through the API. The only test is the generated DemoApplicationTests context-load test, so the CRUD endpoints have no automated tests.",
+      "what_did_i_learn": "How a Spring Boot app is layered: controller, service, a repository interface, and an in-memory implementation behind it, with Swagger UI documenting the endpoints. The missing endpoint tests are why Java test suites are on my not-yet list."
+    },
+    {
+      "id": "cpsc415-ai-labs",
+      "name": "CPSC 415 AI labs (weeks 3-6)",
+      "when": "Fall 2026 (October-November)",
+      "context": "CPSC 415, AI-enabled software development (Prof. Kousen). Weekly solo labs in Python, in repos jeevgowda/cpsc415-week03, cpsc415-week04, and cpsc415-week05 (week 6 is in cpsc415-week05/week06).",
+      "team": "solo",
+      "my_role": "Solo, with Claude Code as the coding agent. I wrote each intent, approved each spec, wrote the expected answers, and checked the results recorded in CHECKS.md.",
+      "stack": [
+        "Python",
+        "OpenRouter",
+        "pytest",
+        "ruff",
+        "Claude Code"
+      ],
+      "repo": "https://github.com/jeevgowda/cpsc415-week03",
+      "what_is_this": "Four small Python programs, each with intent/, spec.md, plan.md, CHECKS.md, and CLAUDE.md. Week 3 is a structured-output intent classifier with a 5-case eval across two models; week 4 is a RAG 'ask the course' tool that refuses unanswerable questions; week 5 is a receipt parser with an arithmetic checker and offline unit tests; week 6 is a generated image set checked by a critic model.",
+      "why_this_choice": "The course works through intent, spec, plan, tests, and then code, so each lab ends with a measured check, not just a demo. I called every model through OpenRouter so I could compare two models with one key and record the cost of each call.",
+      "what_breaks": "The models made mistakes my checks had to catch. In week 6 the MiniMax critic passed mug-03 and mug-04 even though both mugs had two handles, and in week 3 the comparison model wrapped its JSON in a ```json fence and put an out-of-scope message in a 'general' category that does not exist.",
+      "what_did_i_learn": "Write the expected answer before the model sees the input, and check the output in plain code (schema, arithmetic, similarity score) instead of trusting the model. A second model is a comparison, not a judge: I found the two-handled mugs by looking at the images myself."
+    },
+    {
+      "id": "voice-interface",
+      "name": "Spoken interface for the portfolio",
+      "when": "Fall 2026 (November)",
+      "context": "CPSC 415 week 7 lab, in the voice/ folder of this portfolio repo (jeevgowda/cpsc415-portfolio). It runs locally from voice/server.py.",
+      "team": "solo",
+      "my_role": "Solo, with Claude Code as the coding agent. I wrote the intent and spec, recorded my clips, wrote their expected text before any model heard them, and listened to every result.",
+      "stack": [
+        "Python",
+        "OpenRouter",
+        "Whisper large-v3-turbo",
+        "ElevenLabs Scribe v2",
+        "MAI-Voice TTS",
+        "pytest",
+        "Playwright"
+      ],
+      "repo": "https://github.com/jeevgowda/cpsc415-portfolio",
+      "what_is_this": "A hold-to-talk page that transcribes a spoken question, answers it from profile.json, and speaks the answer. I compared two transcribers, Whisper and Scribe, by word error rate computed in code, and two voices, en-US-Harper and en-IN-Priya.",
+      "why_this_choice": "I measured instead of guessing: a clip fails above a 0.15 word error rate or if my name or '415' is missing. Whisper is the default because Scribe cost about 19 times as much on the same five clips.",
+      "what_breaks": "Whisper heard 'CPSC 415' as 'CBSC 415' in two runs and added 'Thank you.' to trailing silence; I left that clip failing in the eval on purpose. On a live microphone turn it heard 'Jeevan' as 'Jamin', and the chatbot replied that it knew no one by that name.",
+      "what_did_i_learn": "One voice turn cost about $0.003 to $0.008, and speech was about 90% of it, so the three-sentence answer cap is also the cost cap. A Playwright check confirmed the browser sends no Authorization header and never calls OpenRouter directly."
+    },
+    {
+      "id": "portfolio-chatbot",
+      "name": "Portfolio site with a grounded chatbot",
+      "when": "Fall 2026",
+      "context": "CPSC 415 final project: this site, in repo jeevgowda/cpsc415-portfolio.",
+      "team": "solo",
+      "my_role": "Solo, with Claude Code as the coding agent. I set the rules (answer only from profile.json, say 'not yet' and 'I don't know' plainly), supplied and checked the facts in the profile, and tested it with an adversarial question set.",
+      "stack": [
+        "Cloudflare Pages",
+        "Pages Functions (JavaScript)",
+        "OpenRouter",
+        "HTML",
+        "CSS",
+        "JSON"
+      ],
+      "repo": "https://github.com/jeevgowda/cpsc415-portfolio",
+      "what_is_this": "A portfolio page with a chatbot that answers 'should we work together?' questions only from profile.json. A Cloudflare Pages Function at /api/ask sends a grounding prompt plus the profile to a model through OpenRouter and returns the answer with its cost.",
+      "why_this_choice": "A chatbot that invents skills is worse than no chatbot, so it reads one JSON file and says 'I don't know' for anything not in it. The API key stays in the host's secrets, so the browser never sees it.",
+      "what_breaks": "It is only as right as profile.json: anything I left out gets 'I don't know', and a mistake in the file gets repeated. Spending is capped by the credit limit on a separate OpenRouter key; when that runs out, /api/ask returns a 502 and the chat stops answering.",
+      "what_did_i_learn": "My first draft of this profile claimed a specialty that none of my repos support, so I rewrote every entry from my GitHub history. Grounding starts with honest data; the prompt cannot fix a wrong profile."
     }
   ],
-  "shipped_skills": ["Python", "Java", "Docker", "Kubernetes", "Git", "Spring Boot", "FastAPI"],
-  "learning_goals": ["Zero-Knowledge Proofs (zk-SNARKs)", "Neo4j Graph Processing"],
+  "shipped_skills": [
+    {
+      "skill": "Java",
+      "evidence": [
+        "my-spring-container",
+        "restful-microservices-k8s",
+        "campus-events-navigator"
+      ],
+      "depth": "Small Spring Boot services in coursework, plus fixing and deploying the Java service on a team project; no large Java codebases."
+    },
+    {
+      "skill": "Spring Boot",
+      "evidence": [
+        "my-spring-container",
+        "restful-microservices-k8s",
+        "campus-events-navigator"
+      ],
+      "depth": "REST CRUD endpoints, a Thymeleaf page, Swagger UI, and a Redis config fix; my own projects only used in-memory storage."
+    },
+    {
+      "skill": "Docker",
+      "evidence": [
+        "my-spring-container",
+        "restful-microservices-k8s",
+        "campus-events-navigator"
+      ],
+      "depth": "Dockerfiles, an nginx image for a React build, bootBuildImage, and pushing images to DockerHub and a Harbor registry."
+    },
+    {
+      "skill": "Kubernetes (application-level)",
+      "evidence": [
+        "restful-microservices-k8s",
+        "campus-events-navigator"
+      ],
+      "depth": "Deployments, Services, probes, and image pull secrets on Docker Desktop and the shared course cluster; not production cluster administration."
+    },
+    {
+      "skill": "GitHub Actions CI",
+      "evidence": [
+        "campus-events-navigator"
+      ],
+      "depth": "One team pipeline: I enabled the Java and frontend build jobs, wired in Harbor secrets, and fixed the workflow paths."
+    },
+    {
+      "skill": "Python",
+      "evidence": [
+        "cpsc415-ai-labs",
+        "voice-interface"
+      ],
+      "depth": "Small command-line programs and a local HTTP server for the Fall 2026 labs, with pytest tests and ruff, written with Claude Code as the coding agent."
+    },
+    {
+      "skill": "LLM APIs via OpenRouter",
+      "evidence": [
+        "cpsc415-ai-labs",
+        "voice-interface",
+        "portfolio-chatbot"
+      ],
+      "depth": "Structured output, retrieval with embeddings, vision extraction, image generation, speech-to-text, text-to-speech, and two-model evals, with the cost of each call recorded."
+    },
+    {
+      "skill": "Spec-driven development with a coding agent",
+      "evidence": [
+        "cpsc415-ai-labs",
+        "voice-interface",
+        "portfolio-chatbot"
+      ],
+      "depth": "Each lab went intent, spec, plan, tests, then code, with Claude Code as the coding agent; I wrote the intent, approved the spec, and checked the results."
+    },
+    {
+      "skill": "Git",
+      "evidence": [
+        "campus-events-navigator",
+        "restful-microservices-k8s",
+        "cpsc415-ai-labs",
+        "voice-interface"
+      ],
+      "depth": "Commits, merges on a three-person team, and submission tags; I once committed node_modules and build output by mistake."
+    },
+    {
+      "skill": "React (small CRUD UI only)",
+      "evidence": [
+        "restful-microservices-k8s"
+      ],
+      "depth": "A small CRUD UI in restful-microservices-k8s, served by nginx; the Campus React frontend was a teammate's, and I only fixed its entry point and CSS for deployment."
+    }
+  ],
+  "learning_goals": [
+    {
+      "skill": "Zero-knowledge proofs (zk-SNARKs)",
+      "where_i_am": "Nothing shipped yet. No repo of mine uses zero-knowledge proofs; it is a topic I want to learn, not a skill I have."
+    },
+    {
+      "skill": "Neo4j graph processing",
+      "where_i_am": "Nothing shipped yet. I have not used Neo4j or any graph database in a project."
+    }
+  ],
   "not_yet": [
-    {"skill": "C++ Game Engine Development", "why": "Prioritized web microservices and cryptographic backend architectures over low-level graphics rendering."},
-    {"skill": "Kubernetes Production Cluster Administration", "why": "Focused on application-level container orchestration in local homelabs rather than enterprise multi-region cloud ops."},
-    {"skill": "Mobile App Development (React Native / Swift)", "why": "Focused on backend REST API development and browser-based frontends rather than mobile platforms."}
-  ]
+    {
+      "skill": "Kubernetes production cluster administration",
+      "why": "I have only deployed apps to Docker Desktop's local cluster and the shared course cluster; I have not set up, upgraded, or run a cluster for real users."
+    },
+    {
+      "skill": "Mobile apps (Swift / React Native)",
+      "why": "I have not shipped a mobile app; everything I have built runs in a browser or on a server."
+    },
+    {
+      "skill": "Writing a Python FastAPI service",
+      "why": "On Campus Events Navigator a teammate wrote the FastAPI service; I only deployed it."
+    },
+    {
+      "skill": "Go",
+      "why": "The Go service on Campus Events Navigator was my teammate's; I have not written Go myself."
+    },
+    {
+      "skill": "Managed cloud platforms (AWS, GCP, Azure)",
+      "why": "Everything I have deployed ran on Docker Desktop, the course cluster, or Cloudflare Pages; I have not used AWS, GCP, or Azure."
+    },
+    {
+      "skill": "Automated test suites for Java services",
+      "why": "My Spring Boot projects have only the generated context-load test; I have not written unit or integration tests for their endpoints."
+    },
+    {
+      "skill": "Training or fine-tuning ML models",
+      "why": "All my AI work calls hosted models through an API; I have not trained or fine-tuned a model."
+    },
+    {
+      "skill": "Production React frontend design",
+      "why": "A teammate led the Campus React frontend, and my own React is one small CRUD page."
+    }
+  ],
+  "unknown": [
+    "salary expectations",
+    "availability or start date",
+    "work authorization or visa status",
+    "GPA and grades",
+    "references",
+    "location preferences",
+    "anything personal (age, family, health, religion, politics)"
+  ],
+  "contact": "Reach Jeevan through GitHub: https://github.com/jeevgowda"
 }
