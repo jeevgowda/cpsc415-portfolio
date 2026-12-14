@@ -1,0 +1,10 @@
+{
+  "name": "jeevan-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "dev": "npx --yes wrangler@4 pages dev public --port 8788",
+    "deploy": "npx --yes wrangler@4 pages deploy public --project-name jeevan-portfolio"
+  }
+}

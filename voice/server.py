@@ -37,15 +37,11 @@ PROFILE = json.loads((HERE.parent / "profile.json").read_text())
 FORMATS = {"audio/webm": "webm", "audio/mpeg": "mp3", "audio/mp3": "mp3", "audio/wav": "wav", "audio/ogg": "ogg",
            "audio/x-wav": "wav", "audio/wave": "wav", "audio/mp4": "m4a", "audio/x-m4a": "m4a", "audio/flac": "flac"}
 
-SYSTEM = """You answer a visitor's questions about one person, from the profile below and nothing else.
-Rules: shipped work is in "projects" and "shipped_skills"; "learning_goals" are things the person is learning,
-not things they have shipped; anything in "not_yet" is something the person has deliberately not done, and you
-say so plainly with the reason. If the profile does not cover the question, say that you don't know rather than
-guessing. Never claim experience the profile does not record. Answer in at most three spoken sentences: this
-answer will be read aloud, so no lists, no markdown, no URLs.
-
-PROFILE:
-""" + json.dumps(PROFILE, indent=1)
+# Same assembly as buildSystemPrompt in functions/api/_lib.js: the shared grounding rules, a spoken-answer
+# rule, then the profile. prompt/grounding.txt is the one source of the rules for the site and the voice loop.
+GROUNDING = (HERE.parent / "prompt" / "grounding.txt").read_text()
+SPOKEN = "This answer will be read aloud: at most three sentences, no lists, no markdown, no URLs."
+SYSTEM = GROUNDING.strip() + "\n\n" + SPOKEN + "\n\nPROFILE (JSON):\n" + json.dumps(PROFILE, indent=1)
 
 client = OpenRouter(api_key=KEY)
 
