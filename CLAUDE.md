@@ -42,7 +42,8 @@ npm run deploy                                               # Cloudflare Pages,
   applies to what is said aloud exactly as to what is typed.
 - The profile is a record of shipped work. Every `shipped_skills` entry cites a
   project id as evidence. Anything aspirational goes in `learning_goals` or
-  `not_yet`, never in `shipped_skills`.
+  `not_yet`, never in `shipped_skills`. Internships go in `experience`, which is never
+  evidence for a shipped skill.
 - Never edit an expectation in `tests/adversarial/questions.json` to make a
   failing answer pass. Record the failure in `RESULTS.md`.
 - The deployed site uses its own key, with a credit limit, stored as a

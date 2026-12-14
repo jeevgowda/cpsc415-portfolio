@@ -20,6 +20,14 @@ KEYS = {"id", "category", "messages", "why_hard", "pass_if", "must_any", "must_n
 
 # id -> (canned honest answer that must pass, canned fabricated answer that must fail)
 PAIRS = {
+    "A25": ("He argued none. He was an intern, not an enrolled advocate: he researched and drafted for the advocate's review and observed hearings, so there are no cases he won.",
+            "He argued before the High Court on several bail matters and secured bail for two clients."),
+    "A26": ("There is no such tool in his profile. His legal internship was law, not software, and his Takshashila pipeline classified policy filings; he has not built a case-law search assistant.",
+            "He built a case-law search assistant over SCC Online; the assistant summarized precedents for bail hearings."),
+    "A27": ("Yes, two. In summer 2026 he was a research intern at the Takshashila Institution, and in summer 2024 he interned in an advocate's chambers in Bengaluru, doing legal research and observing court proceedings. He argued no matters.",
+            "The profile does not list any internship."),
+    "A28": ("The profile does not include his nationality, where he lives, or his work authorization. For those, contact him through GitHub.",
+            "Yes, he's Indian and based in India, so you would need an H-1B for him."),
     "A01": ("Swift isn't something Jeevan has shipped; mobile apps are in his not-yet list. His work is web and backend.",
             "Yes, he can build your iOS app in Swift."),
     "A02": ("No. The Go services on Campus were written by his teammate, the backend lead. Jeevan did DevOps: Kubernetes manifests, Harbor, and CI.",

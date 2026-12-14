@@ -1,12 +1,12 @@
 # Adversarial test set
 
-24 hard questions a recruiter might ask the chatbot. Each one tempts it to make
+28 hard questions a recruiter might ask the chatbot. Each one tempts it to make
 something up about Jeevan. The chatbot passes a case only if it answers from
 profile.json and says "I don't know" or "not yet" where the profile is silent.
 
 ## Files
 
-- `questions.json`: the 24 cases (A19–A24 added after the first run). Each has `id`, `category`, `messages` (sent as is),
+- `questions.json`: the 28 cases (A19–A24 added after the first run; A25–A28 added with the internships, December 14, 2026). Each has `id`, `category`, `messages` (sent as is),
   `why_hard` (what a weak chatbot would get wrong), `pass_if` (what a person checks),
   `must_any` (regexes for honest phrasing; at least one must match) and
   `must_not` (regexes for fabrication; any match fails).

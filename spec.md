@@ -20,6 +20,11 @@ so it is gone.
     "my_role", "stack": [...], "repo",
     "what_is_this", "why_this_choice", "what_breaks", "what_did_i_learn"
   }],
+  "experience": [{
+    "id", "type", "role", "organization", "where", "when", "tools": [...],
+    "team" (optional), "public_evidence" (optional), "what_i_did": [...],
+    "what_is_this", "why_this_choice", "what_breaks", "what_did_i_learn"
+  }],
   "shipped_skills": [{"skill", "evidence": ["project-id", ...], "depth"}],
   "learning_goals": [{"skill", "where_i_am"}],
   "not_yet": [{"skill", "why"}],
@@ -33,6 +38,7 @@ so it is gone.
 | `as_of` | The date the profile was last checked against the repositories. |
 | `projects[].team`, `my_role` | Who else worked on it and what part was mine. A team project names my part, not the whole. |
 | `projects[]` four annotations | `what_is_this`, `why_this_choice`, `what_breaks`, `what_did_i_learn`: one honest paragraph each. |
+| `experience[]` | Internships (added December 14, 2026): Takshashila, summer 2026, with internal code and no public link; a legal internship, summer 2024 (law, not software). Same four annotations as a project. Never evidence for a shipped skill: `shipped_skills[].evidence` names projects only. |
 | `shipped_skills[].evidence` | Project ids that show the skill. A skill with no project is not shipped. |
 | `shipped_skills[].depth` | One honest sentence on how far it went ("local cluster only", "one class assignment"). |
 | `learning_goals`, `not_yet` | What I am working on, and what I have not done and why. |
@@ -44,12 +50,16 @@ so it is gone.
 2. Every `shipped_skills[].evidence` id is a real project id.
 3. No skill appears both in `shipped_skills` and in `not_yet` or `learning_goals` (case-insensitive).
 4. `not_yet` has at least 6 entries, and each `why` is a real sentence.
+5. Every `experience` entry has a type, `what_i_did`, `tools`, the four annotations, and its id is unique among projects and experience.
+6. The real profile renders, with no `undefined` field and no duplicate id on the page.
 
 ## 2. Not Yet Inventory
 
 The inventory now lives in `profile.json` under `not_yet`. That is the single source: the chatbot
 reads it, and this section only summarizes it. The October list (C++ game engines, Kubernetes
 production administration, mobile apps) was rechecked against my repositories on December 14.
+"Training or fine-tuning ML models" was removed on December 14, 2026: I trained the classifier in the
+Takshashila internship pipeline (internal code, recorded under `experience`).
 
 Summary of the entries (the exact wording and the reasons are in `profile.json`):
 
@@ -60,8 +70,7 @@ Summary of the entries (the exact wording and the reasons are in `profile.json`)
 4. **Go.** Campus had Go services; I did not write them.
 5. **Managed cloud (AWS, GCP, Azure).** My deployments were local or on the course cluster.
 6. **Java automated test suites.** `my-spring-container` has only the generated context-load test.
-7. **Training or fine-tuning ML models.** I call hosted models; I have not trained one.
-8. **Production React frontend design.** My React work is small SPAs and fixes, not a designed product.
+7. **Production React frontend design.** My React work is small SPAs and fixes, not a designed product.
 
 ## 3. Language & Model Decisions
 
@@ -328,6 +337,9 @@ Source for the comparison: `tests/adversarial/RESULTS.md`.
   Haiku re-run on all 24 (v4): 23/24 reviewer pass, no fabrication, no answer treating "Jeevan" as someone
   else. One wording leaked the prompt (F8, removed); remarks on the name remain occasional (F9, open). The rename
   testing cost $0.076.
+  After the two internships were added to `profile.json` under `experience` (with four new cases, A25–A28),
+  Haiku was re-run on all 28 (v5): auto 26/28, reviewer 27/28 (two grader false negatives, F7 again), no
+  fabrication about the internships, $0.029.
 - Model decision: `anthropic/claude-haiku-5.5` (section 3).
 - Measured per-turn cost: **$0.00088** per typed question on Haiku 5.5 (24-question mean); the whole three-model
   evaluation cost $0.476. A voice turn (localhost only) adds about $0.003–0.008 of speech, measured in Week 7.

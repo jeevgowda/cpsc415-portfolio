@@ -36,6 +36,29 @@ ${QUESTIONS.map(([label, key]) => `    <dt>${label}</dt><dd>${esc(p[key])}</dd>`
 </article>`;
 }
 
+// Work outside the software projects (for example an internship). It is not evidence for a shipped skill.
+function renderExperience(e) {
+  const did = (e.what_i_did || []).map((d) => `    <li>${esc(d)}</li>`).join("\n");
+  return `<article id="${esc(e.id)}" class="project experience">
+  <h3>${esc(e.role)}, ${esc(e.organization)}</h3>
+  <ul class="facts">
+    <li>Type: ${esc(e.type)}</li>
+    <li>When: ${esc(e.when)}</li>
+    <li>Where: ${esc(e.where)}</li>
+    <li>Tools: ${esc((e.tools || []).join(", "))}</li>
+    ${e.team ? `<li>Team: ${esc(e.team)}</li>` : ""}
+    ${e.public_evidence ? `<li>Public evidence: ${esc(e.public_evidence)}</li>` : ""}
+  </ul>
+  <h4>What I did</h4>
+  <ul>
+${did}
+  </ul>
+  <dl>
+${QUESTIONS.map(([label, key]) => `    <dt>${label}</dt><dd>${esc(e[key])}</dd>`).join("\n")}
+  </dl>
+</article>`;
+}
+
 function renderSkill(s) {
   const links = (s.evidence || []).map((id) => `<a href="#${esc(id)}">${esc(id)}</a>`).join(", ");
   return `<li><strong>${esc(s.skill)}</strong>: ${esc(s.depth)} <span class="evidence">Evidence: ${links}</span></li>`;
@@ -78,7 +101,11 @@ export function renderPage(profile) {
   <h2 id="projects-heading">Projects</h2>
 ${list(profile.projects, renderProject)}
 </section>
-<section aria-labelledby="shipped-heading">
+${Array.isArray(profile.experience) && profile.experience.length ? `<section aria-labelledby="experience-heading">
+  <h2 id="experience-heading">Experience</h2>
+${list(profile.experience, renderExperience)}
+</section>
+` : ""}<section aria-labelledby="shipped-heading">
   <h2 id="shipped-heading">Shipped skills</h2>
   <ul>
 ${list(profile.shipped_skills, renderSkill)}

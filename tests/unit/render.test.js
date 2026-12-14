@@ -12,6 +12,11 @@ const sample = {
     { id: "two", name: "Project \"Two\"", when: "Fall 2025", context: "course", team: "team of 3", my_role: "ops", stack: ["Go"], repo: "https://github.com/example/two",
       what_is_this: "e", why_this_choice: "f", what_breaks: "g", what_did_i_learn: "h" },
   ],
+  experience: [
+    { id: "intern", type: "Intern<t>", role: "Intern <b>", organization: "Org & Co", where: "Ci<y>", when: "Sum<w>", tools: ["To<o>l"],
+      what_i_did: ["Drafted <i>briefs</i>"], team: "solo <u>", public_evidence: "none & internal",
+      what_is_this: "i<1>", why_this_choice: "j<2>", what_breaks: "k<3>", what_did_i_learn: "l<4>" },
+  ],
   shipped_skills: [{ skill: "Java", evidence: ["one"], depth: "one class project" }],
   learning_goals: [{ skill: "Rust", where_i_am: "reading the book" }],
   not_yet: [{ skill: "Mobile apps", why: "Not started." }],
@@ -26,12 +31,32 @@ test("profile strings are HTML-escaped", () => {
   assert.ok(html.includes("Project &quot;Two&quot;"));
 });
 
-test("every project has the four question labels", () => {
+test("every project and experience entry has the four question labels", () => {
   const html = renderPage(sample);
   for (const label of ["What is this?", "Why this choice?", "What breaks?", "What did I learn?"]) {
     const count = html.split(`<dt>${label}</dt>`).length - 1;
-    assert.equal(count, sample.projects.length, label);
+    assert.equal(count, sample.projects.length + sample.experience.length, label);
   }
+});
+
+test("experience renders escaped in its own section, and the section is omitted when empty", () => {
+  const html = renderPage(sample);
+  assert.match(html, /<h2 id="experience-heading">Experience<\/h2>/);
+  assert.match(html, /<article id="intern" class="project experience">/);
+  assert.ok(html.includes("Intern &lt;b&gt;, Org &amp; Co"));
+  assert.ok(html.includes("<li>Drafted &lt;i&gt;briefs&lt;/i&gt;</li>"));
+  assert.ok(!html.includes("<i>briefs</i>"));
+  assert.ok(html.includes("<li>Team: solo &lt;u&gt;</li>"));
+  assert.ok(html.includes("<li>Public evidence: none &amp; internal</li>"));
+  for (const raw of ["<t>", "<y>", "<w>", "<o>", "<1>", "<2>", "<3>", "<4>"]) {
+    assert.ok(!html.includes(raw), `${raw} was not escaped`);
+    assert.ok(html.includes(raw.replace("<", "&lt;").replace(">", "&gt;")), `${raw} is missing`);
+  }
+  assert.ok(html.indexOf("projects-heading") < html.indexOf("experience-heading"));
+  assert.ok(html.indexOf("experience-heading") < html.indexOf("shipped-heading"));
+  const none = renderPage({ ...sample, experience: [] });
+  assert.ok(!none.includes("experience-heading"));
+  assert.ok(!renderPage({ ...sample, experience: undefined }).includes("experience-heading"));
 });
 
 test("page structure: lang, skip link, main, chat form, log region, evidence anchors", () => {
