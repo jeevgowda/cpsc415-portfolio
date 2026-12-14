@@ -1,0 +1,10 @@
+# Cloudflare Pages config for the portfolio site and its /api/ask chatbot.
+# OPENROUTER_API_KEY is a secret: set it with `wrangler pages secret put OPENROUTER_API_KEY`.
+# Never put the key in this file, in .dev.vars, or anywhere else in the repo.
+name = "jeevan-portfolio"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+[vars]
+CHAT_MODEL = "anthropic/claude-haiku-5.5"
+MAX_TOKENS = "800"

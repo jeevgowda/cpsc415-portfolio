@@ -7,3 +7,7 @@ __pycache__/
 .claude/settings.local.json
 voice/last-answer.mp3
 .DS_Store
+.wrangler/
+.dev.vars
+node_modules/
+.dev.vars.*
