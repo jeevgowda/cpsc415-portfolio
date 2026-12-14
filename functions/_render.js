@@ -88,7 +88,6 @@ export function renderPage(profile) {
 <main id="main">
 <section aria-labelledby="ask-heading">
   <h2 id="ask-heading">Ask the chatbot</h2>
-  <p class="note">Answers come only from the profile (the full version, including what he has not done yet, is at <a href="/api/profile">/api/profile</a>); it says so when it does not know.</p>
   <noscript><p>The chatbot needs JavaScript. Everything else on this page works without it.</p></noscript>
   <form id="ask-form">
     <label for="question">Your question</label>

@@ -81,9 +81,8 @@ test("profile links render only with https:", () => {
   assert.ok(!html.includes("javascript:"), "an unsafe link was rendered");
 });
 
-test("the not-yet list is not rendered on the page, but the page links to the full profile", () => {
+test("the not-yet list is not rendered on the page", () => {
   const html = renderPage(sample);
   assert.ok(!html.includes("notyet-heading"));
   assert.ok(!html.includes("Mobile apps"), "a not_yet entry was rendered");
-  assert.match(html, /<a href="\/api\/profile">/);
 });
