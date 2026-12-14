@@ -86,9 +86,13 @@ export function renderPage(profile) {
   ${safeUrl(github) ? `<p><a href="${esc(github)}">GitHub: ${esc(github)}</a></p>` : ""}
 </header>
 <main id="main">
-<section aria-labelledby="ask-heading">
+${Array.isArray(profile.experience) && profile.experience.length ? `<section aria-labelledby="experience-heading">
+  <h2 id="experience-heading">Internships</h2>
+${list(profile.experience, renderExperience)}
+</section>
+` : ""}<section aria-labelledby="ask-heading">
   <h2 id="ask-heading">Ask the chatbot</h2>
-  <p class="note">Answers come only from the profile on this page; it says so when it does not know.</p>
+  <p class="note">Answers come only from the profile (the full version, including what he has not done yet, is at <a href="/api/profile">/api/profile</a>); it says so when it does not know.</p>
   <noscript><p>The chatbot needs JavaScript. Everything else on this page works without it.</p></noscript>
   <form id="ask-form">
     <label for="question">Your question</label>
@@ -101,11 +105,7 @@ export function renderPage(profile) {
   <h2 id="projects-heading">Projects</h2>
 ${list(profile.projects, renderProject)}
 </section>
-${Array.isArray(profile.experience) && profile.experience.length ? `<section aria-labelledby="experience-heading">
-  <h2 id="experience-heading">Experience</h2>
-${list(profile.experience, renderExperience)}
-</section>
-` : ""}<section aria-labelledby="shipped-heading">
+<section aria-labelledby="shipped-heading">
   <h2 id="shipped-heading">Shipped skills</h2>
   <ul>
 ${list(profile.shipped_skills, renderSkill)}
@@ -115,12 +115,6 @@ ${list(profile.shipped_skills, renderSkill)}
   <h2 id="learning-heading">Learning (not shipped)</h2>
   <ul>
 ${list(profile.learning_goals, (g) => `<li><strong>${esc(g.skill)}</strong>: ${esc(g.where_i_am)}</li>`)}
-  </ul>
-</section>
-<section aria-labelledby="notyet-heading">
-  <h2 id="notyet-heading">Not yet</h2>
-  <ul>
-${list(profile.not_yet, (n) => `<li><strong>${esc(n.skill)}</strong>: ${esc(n.why)}</li>`)}
   </ul>
 </section>
 <section aria-labelledby="contact-heading">

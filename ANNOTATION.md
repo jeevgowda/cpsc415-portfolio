@@ -91,9 +91,11 @@ rest. That was a bad test, and the path is still unverified against the real run
 
 ## 4. The page (`functions/index.js`, `functions/_render.js`, `public/chat.js`, `public/styles.css`)
 
-**What is this?** The page is rendered on the server from `profile.json`: header, a chat form, every
-project with its four questions as a definition list, shipped skills with links to their evidence
-projects, learning goals, and "not yet". `chat.js` sends the conversation to `/api/ask` and shows the
+**What is this?** The page is rendered on the server from `profile.json`: header, the internships first,
+a chat form, every project with its four questions as a definition list, shipped skills with links to
+their evidence projects, and learning goals. Since December 14, 2026, at my request, the "not yet" list
+is not shown on the page; the chatbot still answers from it, and the page links the full profile at
+`/api/profile`, so nothing is hidden from a visitor who looks. `chat.js` sends the conversation to `/api/ask` and shows the
 answer with `textContent`.
 
 **Why this choice?** Rendering from the same JSON means the page and the chatbot cannot disagree. All of

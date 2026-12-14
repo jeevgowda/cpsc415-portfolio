@@ -1,7 +1,7 @@
 # Jeevan Gowda Kumaraswamy: portfolio and grounded chatbot
 
 My portfolio site for CPSC 415 (AI-enabled software development, Fall 2026). The
-page lists my projects, and a chatbot answers "should we work together?" from `profile.json` only.
+page lists my internships and projects, and a chatbot answers "should we work together?" from `profile.json` only.
 When the profile does not support a claim, the chatbot says "not yet", "learning", or "I don't
 know" and points to my GitHub. It does not make things up to sound better.
 

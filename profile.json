@@ -2,8 +2,8 @@
   "as_of": "2026-12-14",
   "person": {
     "name": "Jeev",
-    "role": "Computer Science senior, Trinity College (Hartford, CT)",
-    "summary": "Computer Science senior who did the backend and DevOps side (Java, Spring Boot, Docker, Kubernetes) of coursework projects, and in Fall 2026 built small AI-enabled Python apps with tests and evals, using Claude Code as the coding agent. He did two internships: a technology and geopolitics research internship at the Takshashila Institution in summer 2026, where he built an internal scraping and NLP pipeline and a D3.js dashboard, and a legal internship (law, not software) in Bengaluru in summer 2024.",
+    "role": "Political Science and Computer Science senior, Trinity College (Hartford, CT)",
+    "summary": "Political Science and Computer Science senior at Trinity College. In computer science he did the backend and DevOps side (Java, Spring Boot, Docker, Kubernetes) of coursework projects, and in Fall 2026 built small AI-enabled Python apps with tests and evals, using Claude Code as the coding agent. He did two internships: a technology and geopolitics research internship at the Takshashila Institution in summer 2026, where he built an internal scraping and NLP pipeline and a D3.js dashboard, and a legal internship (law, not software) in Bengaluru in summer 2024.",
     "links": {
       "github": "https://github.com/jeevgowda"
     }

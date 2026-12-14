@@ -339,7 +339,9 @@ Source for the comparison: `tests/adversarial/RESULTS.md`.
   testing cost $0.076.
   After the two internships were added to `profile.json` under `experience` (with four new cases, A25–A28),
   Haiku was re-run on all 28 (v5): auto 26/28, reviewer 27/28 (two grader false negatives, F7 again), no
-  fabrication about the internships, $0.029.
+  fabrication about the internships, $0.029. After the role changed to "Political Science and Computer Science
+  senior" and the page put the internships first and stopped showing the not-yet list (still in `profile.json`),
+  v6: auto 24/28 (four grader false negatives), reviewer 28/28, $0.029.
 - Model decision: `anthropic/claude-haiku-5.5` (section 3).
 - Measured per-turn cost: **$0.00088** per typed question on Haiku 5.5 (24-question mean); the whole three-model
   evaluation cost $0.476. A voice turn (localhost only) adds about $0.003–0.008 of speech, measured in Week 7.

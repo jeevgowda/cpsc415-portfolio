@@ -41,7 +41,7 @@ test("every project and experience entry has the four question labels", () => {
 
 test("experience renders escaped in its own section, and the section is omitted when empty", () => {
   const html = renderPage(sample);
-  assert.match(html, /<h2 id="experience-heading">Experience<\/h2>/);
+  assert.match(html, /<h2 id="experience-heading">Internships<\/h2>/);
   assert.match(html, /<article id="intern" class="project experience">/);
   assert.ok(html.includes("Intern &lt;b&gt;, Org &amp; Co"));
   assert.ok(html.includes("<li>Drafted &lt;i&gt;briefs&lt;/i&gt;</li>"));
@@ -52,8 +52,9 @@ test("experience renders escaped in its own section, and the section is omitted 
     assert.ok(!html.includes(raw), `${raw} was not escaped`);
     assert.ok(html.includes(raw.replace("<", "&lt;").replace(">", "&gt;")), `${raw} is missing`);
   }
-  assert.ok(html.indexOf("projects-heading") < html.indexOf("experience-heading"));
-  assert.ok(html.indexOf("experience-heading") < html.indexOf("shipped-heading"));
+  assert.ok(html.indexOf('id="main"') < html.indexOf("experience-heading"), "internships come first in main");
+  assert.ok(html.indexOf("experience-heading") < html.indexOf("ask-heading"));
+  assert.ok(html.indexOf("ask-heading") < html.indexOf("projects-heading"));
   const none = renderPage({ ...sample, experience: [] });
   assert.ok(!none.includes("experience-heading"));
   assert.ok(!renderPage({ ...sample, experience: undefined }).includes("experience-heading"));
@@ -78,4 +79,11 @@ test("profile links render only with https:", () => {
   const html = renderPage({ person: { name: "X", links: { github: "javascript:alert(1)" } },
     projects: [{ id: "p", name: "P", repo: "javascript:alert(2)", stack: [] }] });
   assert.ok(!html.includes("javascript:"), "an unsafe link was rendered");
+});
+
+test("the not-yet list is not rendered on the page, but the page links to the full profile", () => {
+  const html = renderPage(sample);
+  assert.ok(!html.includes("notyet-heading"));
+  assert.ok(!html.includes("Mobile apps"), "a not_yet entry was rendered");
+  assert.match(html, /<a href="\/api\/profile">/);
 });
