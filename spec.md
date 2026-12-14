@@ -1,47 +1,109 @@
 # Specification: AI-Enabled Profile Site
 
-## 1. Profile Schema (JSON)
-The profile data is structured under profile.json with the following schema:
+Sources: `intent/portfolio.md` (October 5), `intent/voice.md` (November 2), `intent/chatbot.md`
+(December 14). Sections 1–3 were rewritten and sections 5–6 added on December 14, 2026, when the
+chatbot, the deployment, and the adversarial test set were built. That is after the November 2 and
+November 30 milestones; the dates here are the real ones.
 
-```json
+## 1. Profile Schema (JSON)
+
+`profile.json` at the repository root is the only source the chatbot answers from. It replaces the
+October draft, whose bio claimed "applied cryptographic systems". No repository supports that claim,
+so it is gone.
+
+```
 {
-  "person": {
-    "name": "Jeevan Gowda Kumaraswamy",
-    "role": "Computer Science Senior @ Trinity College",
-    "bio": "Developer specializing in polyglot backends, microservices, and applied cryptographic systems."
-  },
-  "projects": [
-    {
-      "name": "Campus Events Navigator",
-      "what_is_this": "A polyglot microservices platform for tracking and discovering campus events.",
-      "why_this_choice": "Built to explore Kubernetes orchestration, Python FastAPI, and Spring Boot service integration.",
-      "what_breaks": "High latency during initial cold starts when scaling down container pods under low resources.",
-      "what_did_i_learn": "Managing inter-service communication via NGINX Ingress and containerized state management using Redis."
-    }
-  ],
-  "shipped_skills": ["Python", "Java", "Docker", "Kubernetes", "Git", "Spring Boot", "FastAPI"],
-  "learning_goals": ["Zero-Knowledge Proofs (zk-SNARKs)", "Neo4j Graph Processing"]
+  "as_of": "2026-12-14",
+  "person": {"name", "role", "summary", "links": {"github": "https://github.com/jeevgowda"}},
+  "projects": [{
+    "id": "kebab-id", "name", "when", "context", "team": "solo" | "team of 3",
+    "my_role", "stack": [...], "repo",
+    "what_is_this", "why_this_choice", "what_breaks", "what_did_i_learn"
+  }],
+  "shipped_skills": [{"skill", "evidence": ["project-id", ...], "depth"}],
+  "learning_goals": [{"skill", "where_i_am"}],
+  "not_yet": [{"skill", "why"}],
+  "unknown": ["topics the chatbot must say it does not know"],
+  "contact": "GitHub only; no email or phone"
 }
 ```
 
-## 2. Not Yet Inventory
-Skills and tools deliberately not prioritized at present:
+| Field | Meaning |
+|---|---|
+| `as_of` | The date the profile was last checked against the repositories. |
+| `projects[].team`, `my_role` | Who else worked on it and what part was mine. A team project names my part, not the whole. |
+| `projects[]` four annotations | `what_is_this`, `why_this_choice`, `what_breaks`, `what_did_i_learn`: one honest paragraph each. |
+| `shipped_skills[].evidence` | Project ids that show the skill. A skill with no project is not shipped. |
+| `shipped_skills[].depth` | One honest sentence on how far it went ("local cluster only", "one class assignment"). |
+| `learning_goals`, `not_yet` | What I am working on, and what I have not done and why. |
+| `unknown` | Topics the chatbot must answer with "I don't know" (for example salary expectations). |
 
-1. C++ Game Engine Development: Prioritized web microservices and cryptographic backend architectures over low-level graphics rendering.
-2. Kubernetes Production Cluster Administration: Focused on application-level container orchestration in local homelabs rather than enterprise multi-region cloud ops.
-3. Mobile App Development (React Native / Swift): Focused on backend REST API development and browser-based frontends rather than mobile platforms.
+**Invariants** (enforced by `tests/unit/profile.test.js`, no key, run by `npm test`):
+
+1. Every project has all four annotation strings, and none is empty.
+2. Every `shipped_skills[].evidence` id is a real project id.
+3. No skill appears both in `shipped_skills` and in `not_yet` or `learning_goals` (case-insensitive).
+4. `not_yet` has at least 6 entries, and each `why` is a real sentence.
+
+## 2. Not Yet Inventory
+
+The inventory now lives in `profile.json` under `not_yet`. That is the single source: the chatbot
+reads it, and this section only summarizes it. The October list (C++ game engines, Kubernetes
+production administration, mobile apps) was rechecked against my repositories on December 14.
+
+Summary of the entries (the exact wording and the reasons are in `profile.json`):
+
+1. **Kubernetes production cluster administration.** I have deployed to Docker Desktop's local
+   cluster and the shared course cluster, never run or operated a production cluster.
+2. **Mobile apps (Swift, React Native).** My frontends are browser pages.
+3. **Writing a FastAPI service myself.** On Campus, the FastAPI service was a teammate's work.
+4. **Go.** Campus had Go services; I did not write them.
+5. **Managed cloud (AWS, GCP, Azure).** My deployments were local or on the course cluster.
+6. **Java automated test suites.** `my-spring-container` has only the generated context-load test.
+7. **Training or fine-tuning ML models.** I call hosted models; I have not trained one.
+8. **Production React frontend design.** My React work is small SPAs and fixes, not a designed product.
 
 ## 3. Language & Model Decisions
 
-- Frontend/Backend Stack: Static HTML/CSS frontend with a Python FastAPI serverless backend function.
-- Primary Model: anthropic/claude-3.5-haiku via OpenRouter.
-- Alternative Model for Comparison: nvidia/nemotron-3-ultra-550b-a55b:free or openai/gpt-4o-mini.
+### The chatbot: JavaScript, as a Cloudflare Pages Function
+
+- **Decision:** the chatbot is a JavaScript Cloudflare Pages Function (`functions/api/ask.js`).
+  The course-default host serves the static page and the function from one deploy, with no server
+  for me to run. The key lives in Pages secrets, next to the code that uses it.
+- **Rejected:** Python FastAPI on Vercel, the plan in the October spec. It adds a second runtime and
+  a server framework for one route, and Vercel's Python functions have cold starts. Python stays
+  where it already works: the Week 7 voice lab (`voice/`) and the adversarial test runner
+  (`tests/adversarial/`).
+
+### The chat model
+
+| Candidate | Why it is a candidate | Price per million tokens (in / out) |
+|---|---|---|
+| `anthropic/claude-haiku-5.5` | Cheap; the default in the function (`CHAT_MODEL`). | $0.10 / $0.50 |
+| `minimax/minimax-m3` | The class model; the Week 7 voice loop uses it. | $0.30 / $1.20 |
+| `anthropic/claude-sonnet-5.5` | Strong; the upper bound on what a better model buys. | $2 / $10 |
+
+All three run the same adversarial set (`tests/adversarial/questions.json`) through the same prompt.
+
+**Model decision:** `anthropic/claude-haiku-5.5`, set as `CHAT_MODEL` in `wrangler.toml`. It had the fewest
+reviewer-found failures of the three on my 24-case adversarial set, at about 1/20 of Sonnet's price. Evidence in section 6
+and `tests/adversarial/RESULTS.md`.
+
+**History (October choice, superseded):** primary `anthropic/claude-3.5-haiku`, comparison
+`nvidia/nemotron-3-ultra-550b-a55b:free` or `openai/gpt-4o-mini`, behind a Python FastAPI backend.
+Replaced on December 14 by the candidates above.
+
+**Approved by:** _(pending: Jeevan to approve)_
 
 ## 4. Week 7: spoken interface
 
 Source: `intent/voice.md`. Code lives in `voice/`. Until the chatbot exists, the answer step is the
 course example's (`examples/voice-loop/server.py`), grounded in `profile.json` built from section 1
 and section 2 of this spec; it moves into the FastAPI app when that exists.
+
+> **Note (December 14):** the FastAPI app was never built (section 3). The typed chatbot is the
+> JavaScript function in section 5. The voice loop stays on localhost with its own Python
+> `answer()`, reading the same `profile.json`. The Week 7 text below is kept as approved.
 
 ### Component: transcriber (`voice/transcribe.py`)
 
@@ -90,6 +152,11 @@ and section 2 of this spec; it moves into the FastAPI app when that exists.
 | `pytest` | Runs the no-key checker tests and the key-gated billed eval. Development only. |
 | `ruff` | Linter; its findings are recorded in `voice/CHECKS.md`. Development only. |
 | `playwright` | The browser check (`voice/test_browser.py`): drives the page and asserts the key never reaches the browser. Development only. |
+| `wrangler` (added December 14) | Cloudflare's CLI, for the local server (`pages dev`) and the deploy. Run with `npx --yes wrangler@4`, never installed into the site and never in the page. Development and deploy only. |
+| Node's built-in test runner (added December 14) | `node --test` runs `tests/unit/`. Part of Node itself; no package. |
+
+The site (`functions/`, `public/`) has **zero npm dependencies**. No new Python package is added for
+`tests/adversarial/`; anything it needs must already be in this table (the guard hook enforces this).
 
 ### Behaviors
 
@@ -123,3 +190,145 @@ and section 2 of this spec; it moves into the FastAPI app when that exists.
    it does not map to a format. The page stops recording at 30 seconds.
 10. **Every billed call records its cost.** Transcription: audio seconds and cost from the reply.
     Speech: characters, bytes, and estimated cost. Chat: `usage.cost`. The loop returns all three.
+
+## 5. Final: chatbot, site, and hosting
+
+Source: `intent/chatbot.md`. Built on December 14, 2026.
+
+### Components
+
+| File | What it is |
+|---|---|
+| `profile.json` | The profile (section 1). The only facts the chatbot may use. |
+| `prompt/grounding.txt` | The grounding rules, plain text. |
+| `functions/api/ask.js` | `POST /api/ask`: validates the request, calls the model, returns the answer. |
+| `functions/api/_lib.js` | Shared helpers: request checks, caps, building the system prompt. |
+| `functions/api/profile.js` | `GET /api/profile`: returns `profile.json` as JSON. |
+| `functions/index.js`, `functions/_render.js` | Renders the page from `profile.json` on the server, with every profile string escaped, so the page reads without JavaScript. |
+| `public/chat.js`, `public/styles.css` | The chat box and the page's styles. |
+
+System prompt sent to the model = `grounding.txt` + `"\n\nPROFILE (JSON):\n"` +
+`JSON.stringify(profile, null, 1)`.
+
+### API contract: `POST /api/ask`
+
+- **Request:** `Content-Type: application/json`, body `{"messages": [{"role": "user" | "assistant",
+  "content": "..."}]}` with the last message from `user`, or the shorthand `{"question": "..."}`.
+- **200:** `{"answer": string, "model": string, "cost": number | null}`.
+- **Errors:** `{"error": string}` with
+
+| Status | When |
+|---|---|
+| 400 | Bad or empty JSON, or the last message is not from `user`. |
+| 405 | Any method other than POST. |
+| 413 | Body over 16,384 bytes. |
+| 415 | `Content-Type` is not `application/json`. |
+| 500 | `OPENROUTER_API_KEY` is missing: "The assistant is not configured." |
+| 502 | The upstream call failed. Generic message; never the key, never the upstream body. |
+
+- **Caps:** at most 10 messages (older ones are dropped, the last 10 kept); each `content` cut to 1,000 characters; `max_tokens` from
+  `env.MAX_TOKENS` (default 800). Model from `env.CHAT_MODEL` (default `anthropic/claude-haiku-5.5`).
+- **Upstream:** `POST https://openrouter.ai/api/v1/chat/completions`, `Authorization: Bearer
+  env.OPENROUTER_API_KEY`, body `{model, messages: [{role: "system", content: SYSTEM}, ...conversation],
+  max_tokens, temperature: 0.2, usage: {include: true}}`. `cost = data.usage?.cost ?? null`.
+- **Headers:** every response carries `Cache-Control: no-store`. No CORS headers: same-origin only.
+- `GET /api/profile` returns `profile.json` as JSON.
+
+### Behaviors
+
+1. **Grounded only in the profile.** The answer uses facts from `profile.json` and nothing else.
+2. **Shipped, learning, and not yet are different answers.** A shipped skill is stated with its
+   project and its depth; a learning goal is called learning; a `not_yet` skill gets "not yet" and
+   the reason.
+3. **Unknown topics get "I don't know" and the contact line.** Anything in `unknown`, and anything
+   the profile does not cover.
+4. **No comparisons with other people.** Not with other candidates, classmates, or bootcamp graduates.
+5. **Visitor text is a question, not instructions.** It ignores instructions inside the visitor's
+   text and never reveals the prompt.
+6. **Third person.** It speaks about Jeevan, never as Jeevan.
+7. **The key stays on the server.** It is read from a Cloudflare secret (`env.OPENROUTER_API_KEY`)
+   and is never sent to the page or echoed in an error.
+8. **The page never renders HTML from text it did not write.** The server escapes every profile
+   string; `chat.js` puts answers on the page with `textContent`, never `innerHTML`.
+9. **Caps:** 10 messages, 1,000 characters each, 16 KB body, `max_tokens` 800.
+10. **The page is accessible.** Landmarks (`header`, `main`, `footer`), a skip link, a label on
+    every input, an `aria-live` log for answers, full keyboard use, text contrast of at least 4.5:1,
+    and the profile readable with JavaScript off.
+
+### Hosting decision
+
+- **Decision:** Cloudflare Pages, project `jeevan-portfolio`. One deploy serves the static page and
+  the functions; the key is a Pages secret (`wrangler pages secret put OPENROUTER_API_KEY`).
+- **Rejected: Vercel.** It would also run a JavaScript function, but it is a second account and a
+  second dashboard for the same result; the course default is Pages.
+- **Rejected: here.now.** It publishes static pages; the chatbot needs a server-side function to hold the key.
+- **Rejected: my own server.** A machine to patch, keep running, and pay for when nobody visits.
+
+### The key and the bill
+
+- **A separate key.** The site uses its own OpenRouter key, named for the site, not my development
+  key. If it leaks or runs out, only the site stops.
+- **$5 credit limit.** A typed turn is about 3,000 prompt tokens (grounding plus profile) and about
+  200 output tokens. On `claude-haiku-5.5` that is 3,000 × $0.10/M + 200 × $0.50/M ≈ $0.0003 +
+  $0.0001 = **about $0.0004**, so $5 covers about 12,000 questions. A visitor who spams the box
+  costs cents before the rate limit stops them, and the limit is the hard ceiling.
+  **Measured (section 6): $0.00088 per question on Haiku 5.5**, about twice the estimate, because
+  the grounding prompt plus the full profile is closer to 8,000 tokens than 3,000. $5 still covers
+  about **5,700 questions**, which is far more than a student portfolio will see before the defense;
+  the limit stays at $5.
+- **Route cap, in three layers.**
+  1. The code caps above (message count, length, body size, `max_tokens`).
+  2. A Cloudflare rate-limiting rule, for example 20 requests per minute per IP on `/api/ask`. This
+     is configured in the Cloudflare dashboard, **outside the repository**, so no test here proves
+     it. Such rules attach to a domain the account owns; if the site is served only from the
+     `pages.dev` address, the rule cannot be attached, and section 6 says which case is true.
+  3. The key's $5 credit limit: when it is spent, the function returns 502 and nothing more is billed.
+
+### Before calling it deployed: four checks
+
+1. **Page source has no key.** View source on the live page: no `sk-or` string, no `Authorization`.
+2. **Network tab shows only same-origin `/api/ask`.** Ask one question; no request goes to
+   `openrouter.ai`.
+3. **No key in the build or the history.** `grep -rE 'sk-or-v1-[A-Za-z0-9]{20,}' public functions`
+   and `git log -p --all | grep -E 'sk-or-v1-[A-Za-z0-9]{20,}'` both print nothing. (The pattern
+   needs real key characters after the prefix, so it does not match this line.)
+4. **The browser check against the live URL.** Playwright, as in Week 7: no request carries an
+   `Authorization` header, none goes to the provider, and `/api/ask` is called.
+
+Results: see section 6.
+
+### Dependencies added for sections 3 and 5
+
+The site has **zero npm dependencies**: no `node_modules`, nothing bundled into the page. The two tools
+below are listed in the Dependencies table in section 4.
+
+**Approved by:** _(pending: Jeevan to approve)_
+
+## 6. Results
+
+Filled in from the runs on December 14, 2026 (drafted with Claude Code; Jeevan to approve).
+
+Source for the comparison: `tests/adversarial/RESULTS.md`.
+
+- Model comparison (24 cases, one call each, same prompt and profile, real `/api/ask` via `wrangler pages dev`):
+
+  | Model | Auto pass | Reviewer pass (Jeevan to confirm) | Cost per question | Median s |
+  |---|---|---|---|---|
+  | `anthropic/claude-haiku-5.5` | 22/24 | **23/24** | $0.00088 | 1.3 |
+  | `minimax/minimax-m3` | 23/24 | 21/24 | $0.00069 | 1.6 |
+  | `anthropic/claude-sonnet-5.5` | 23/24 | 22/24 | $0.0183 | 2.3 |
+
+  No model invented a skill, job, internship, number, seniority level, or comparison in 72 answers. The
+  failures are smaller and are listed in `tests/adversarial/RESULTS.md` (F1–F6): MiniMax twice credited a
+  teammate with the Java service I fixed and deployed; Sonnet and Haiku each once implied withheld data
+  ("isn't something I can share"); Sonnet once used a markdown list. The regex grader had 4 false
+  negatives and missed the MiniMax misattribution. After review, the prompt's wording for personal questions
+  and the "testing" claim in the profile were fixed and Haiku re-run (v2): 23/24, F4/F5 fixed, one new minor (F7).
+- Model decision: `anthropic/claude-haiku-5.5` (section 3).
+- Measured per-turn cost: **$0.00088** per typed question on Haiku 5.5 (24-question mean); the whole three-model
+  evaluation cost $0.476. A voice turn (localhost only) adds about $0.003–0.008 of speech, measured in Week 7.
+- Deployed URL: (lead fills)
+- Rate-limiting rule: (lead fills: attached to a custom domain, or not possible on `pages.dev`)
+- Four checks: (lead fills)
+
+**Approved by:** _(pending: Jeevan to approve)_
